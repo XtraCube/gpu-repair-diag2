@@ -12,9 +12,10 @@ in the boardview (approx where the pad geometry could not be resolved). Baseline
 the first test, zero the meter or use REL, press the two probes together on the bench, and write
 that number down; every R1 reading is compared against it. Record the distance for each pair: a
 longer span of solder/lead reads higher. Capacitors read as charging, which is harmless on an
-unpowered card — discharge the card fully before a resistance or diode test (see the legend).
+unpowered card — there is no power source and no energy in the card; take the baseline with the
+probes touched together OFF the card after unplugging and waiting (see the legend).
 
-## What to use in the field
+## The bench sheet and the appendix
 
 `BENCH_SHEET.md` is the working sheet for the ordinary DMM: at most 25 tests in run order (G0 star,
 G1, G2, G3 core, G6 rail points), with a short legend and a fill-in block. `PLAN.md` is the **appendix**
@@ -439,9 +440,24 @@ Look with the eye or a macro camera **before** and after the electrical pass; re
 
 ## 4. Optional lab section (only if the university lab turns out to be available — UNCONFIRMED)
 
-- A **four-wire milliohm meter** (or a Siemens/RK-type milliohm unit) turns the R1/R2 verdicts into
-  numbers: at 0.01 ohm resolution a joint that is 10-100x nominal becomes visible, which is the
-  difference between "connected" and "worth opening".
+- A **borrowed milliohm meter** (USER-ASSERTED available, a friend about 5 minutes away; model
+  and specifications UNKNOWN until `instrument_id_wishlist.md` is filled) does NOT change what may
+  be probed and does not decide a verdict. What it adds is resolution: readings that the ordinary
+  DMM could only call "connected" become numbers, so the meter's own probe footprint and a
+  same-net ladder of known spans (short / middle / long) become the reference, and a B0 baseline
+  taken with the probes together OFF the card is subtracted from later rows. The DCR of shunts,
+  power inductors and ferrite beads stays UNKNOWN (R5/R8), and a number is still only a model
+  reference - it is never compared to a spec value and never makes a pass/fail call by itself.
+  That pass is written up separately in `MILLIOHM_PLAN.md` / `MILLIOHM_WORKSHEET.md` with their own
+  validator, and it is gated: the meter's test current and compliance (test) voltage must be
+  recorded and judged suitable before probes go on populated GPU circuitry.
+- **Instrument access changes the order of work, not the safety rules.** The milliohm meter is
+  local, so it runs before anything that needs travel. Oscilloscopes exist only at the university
+  lab (USER-ASSERTED, about 30 minutes away) and cannot be borrowed - the card itself must be
+  carried there. Treat that as the LAST step: carry the card fully unpowered, unplugged, flat and
+  fully supported on a rigid tray, never by a connector or a heat exchanger, no flexing, and re-run
+  the G0 calibration rows after arrival before believing anything else, because a calibration that
+  passed at home proves the card survived the trip only if it passes again there.
 - An **LCR meter** can flag a capacitor whose electrolytic fill is gone, or a soaked pad, without
   touching the joint.
 - A **microscope** with a calibrated stage; a **thermal camera** is for a *powered* card only.

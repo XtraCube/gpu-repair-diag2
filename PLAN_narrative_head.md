@@ -12,9 +12,10 @@ in the boardview (approx where the pad geometry could not be resolved). Baseline
 the first test, zero the meter or use REL, press the two probes together on the bench, and write
 that number down; every R1 reading is compared against it. Record the distance for each pair: a
 longer span of solder/lead reads higher. Capacitors read as charging, which is harmless on an
-unpowered card — discharge the card fully before a resistance or diode test (see the legend).
+unpowered card — there is no power source and no energy in the card; take the baseline with the
+probes touched together OFF the card after unplugging and waiting (see the legend).
 
-## What to use in the field
+## The bench sheet and the appendix
 
 `BENCH_SHEET.md` is the working sheet for the ordinary DMM: at most 25 tests in run order (G0 star,
 G1, G2, G3 core, G6 rail points), with a short legend and a fill-in block. `PLAN.md` is the **appendix**
