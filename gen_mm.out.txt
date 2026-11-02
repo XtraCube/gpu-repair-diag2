@@ -1,0 +1,14 @@
+mm tests: 71
+groups: {'MM0': 15, 'MM1': 8, 'MM2': 3, 'MM3': 5, 'MM4': 8, 'MM5': 14, 'MM6': 6, 'MM7': 9, 'MM8': 3}
+rules: {'MM-R0': 1, 'MM-R5': 1, 'MM-R0-ladder': 10, 'MM-R2-body': 11, 'MM-R1': 11, 'MM-R2': 13, 'MM-R9': 2, 'MM-R4-body': 6, 'MM-R8-body': 8, 'MM-R7': 6, 'MM-R3': 2}
+ids unique: True
+NOTE: MM0: B0 first, then the ladder, then a 0-ohm reference; comparisons only after that
+NOTE: MM0: net `GND`: 25 members matched, 300 resolvable pairs; ladder uses the shortest, middle and longest span
+NOTE: MM0: net `12V_PEX6_8_INP`: 3 members matched, 3 resolvable pairs; ladder uses the shortest, middle and longest span
+NOTE: MM0: CN1 finger chain covers 5 of 5 fingers on `12V`
+NOTE: MM0: 206 clean two-pad parts the file states as 0 ohm; first three used
+NOTE: MM4: phases with a usable 0-ohm link: 8/8
+NOTE: MM5: 270 clean two-pad capacitors sit across a PS_NVVDD or 12V_PEX net divide; first six used
+NOTE: MM5: 27 ferrite-class parts total; 0 are clean two-pad beads used for a cross-body reading (finite reading expected, DCR UNKNOWN)
+NOTE: MM7: U518 pins 21-29 map to pin 21 -> PS_NVVDD_CSNSUM, pin 22 -> PS_NVVDD_CSPSUM, pin 23 -> PS_NVVDD_OP9, pin 24 -> PS_NVVDD_OP8, pin 25 -> PS_NVVDD_IMON, pin 26 -> PS_NVVDD_LLTH, pin 27 -> PS_NVVDD_OP7, pin 28 -> PS_NVVDD_OP6, pin 29 -> PS_NVVDD_OP5, pin 30 -> PS_NVVDD_COMP
+NOTE: MM7: 9 adjacent-net pairs emitted

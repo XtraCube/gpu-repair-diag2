@@ -16,10 +16,37 @@ unpowered card — discharge the card fully before a resistance or diode test (s
 
 ## What to use in the field
 
-`BENCH_SHEET.md` is the working sheet: at most 25 tests in run order (G0 star, G1, G2, G3 core,
-G6 rail points), with the legend and a fill-in block. `PLAN.md` is the **appendix**: every group,
-every row, the hypotheses, the visual checklist, safety, the lab section and the decision table.
-If a bench-sheet row is ambiguous, go to the appendix row for the same test ID in `tests.json`.
+`BENCH_SHEET.md` is the working sheet for the ordinary DMM: at most 25 tests in run order (G0 star,
+G1, G2, G3 core, G6 rail points), with a short legend and a fill-in block. `PLAN.md` is the **appendix**
+for that pass: every group, every row, the hypotheses, the visual checklist, safety, the lab section
+and the decision table. If a bench-sheet row is ambiguous, go to the appendix row for the same test ID
+in `tests.json`.
+
+## What to use in the field, in order of instrument access
+
+Priority follows how close the instrument is, not how interesting it is:
+
+1. `BENCH_SHEET.md` with the **ordinary DMM** — nothing to borrow, nothing to travel; run it first.
+2. The **milliohm meter** pass (`MILLIOHM_PLAN.md` + `MILLIOHM_WORKSHEET.md`, and `MILLIOHM_SHEET.md`
+   as the short form). USER-ASSERTED: a friend 5 minutes away can lend one, so this is a local errand
+   and the card never leaves the bench. The meter changes resolution only — it is not a new instrument
+   class, and no card handling changes because of it. USER-ASSERTED (the friend's claim, UNVERIFIED for
+   this meter): milliohm readings resolve. Model, resolution, four-wire capability, test current,
+   compliance voltage, accuracy and probe/Kelvin arrangement are UNKNOWN and must be read off the
+   instrument before its rows are run; `instrument_shortlist.md` and `instrument_id_wishlist.md` say
+   what has to be recorded.
+3. **Oscilloscopes at the University** are a *card-transport* step, not a local one: USER-ASSERTED the
+   lab is 30 minutes away and an oscilloscope cannot be borrowed, so the card must be carried there.
+   UNVERIFIED whether the visit is possible. Do it last, and only if the local passes left one specific
+   open question. Treat the transport as a hazard: the card travels out of the PC, unplugged, unpowered,
+   flat and fully supported on a rigid surface, with no pressing on any part and no bending of the board,
+   because handling is exactly what the fault history correlates with. Re-run the G0 calibration rows
+   after arrival before reading anything new: if G0 changes after a transport, the transport moved the
+   thing being measured and every earlier verdict has to be re-checked.
+
+The DMM pass and its validation results are unchanged by the milliohm work; the milliohm deliverables
+are separate files (`milliohm_tests.json`, `MILLIOHM_PLAN.md`, `MILLIOHM_WORKSHEET.md`,
+`validate_milliohm.py`) and they do not replace the DMM plan.
 
 ## Run order
 

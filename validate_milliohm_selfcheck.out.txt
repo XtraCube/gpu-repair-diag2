@@ -1,0 +1,17 @@
+mut_a nonexistent probe pin RS1.99: caught=True exit=1 fails=3
+  first reason: FAIL M1-RS1-4W-ENDTOEND: probe RS1.99 exists on a net in the file
+mut_b invented instrument specs (0.001 ohm / 700 mA): caught=True exit=1 fails=2
+  first reason: FAIL M0-INSTRUMENT-01 instrument.resolution stays UNKNOWN (no invented spec)
+mut_c isolated-DCR claim with no isolation procedure: caught=True exit=1 fails=3
+  first reason: FAIL M2-L45-4W-DCR: card unpowered stated
+mut_d uH value (0.22) written as ohm: caught=True exit=1 fails=1
+  first reason: FAIL M3-L21-4W-DCR: no uH/nH value (0.22) used as an ohm value
+mut_e four-pad crossing without bridge entry naming: caught=True exit=1 fails=5
+  first reason: FAIL M1-CMP-RS1-RS501: crossing of RS1's bridge pair names the entry status USER-ASSERTED - expected word: user-asserted
+mut_f arbitrary milliohm threshold (under 50 m ohm = pass): caught=True exit=1 fails=1
+  first reason: FAIL M4-J156-INP-C191: no arbitrary milliohm pass/fail threshold
+mut_g drag across pads + press an SMD part: caught=True exit=1 fails=1
+  first reason: FAIL M4-RS1-TO-L45: no un-denied forbidden action 'press on'
+mut_h actuation row moved ahead of the instrument/gate rows: caught=True exit=1 fails=1
+  first reason: FAIL M0 (gate and instrument rows) come first
+mutations not caught: []

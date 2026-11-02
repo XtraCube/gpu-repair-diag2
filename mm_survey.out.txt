@@ -1,0 +1,4 @@
+two_pad caps: 987 res0: 206 ferrite: 0 ind: 15
+sample cap pads: C1 [('1', ['DP_PWR_EF_EN'], 'PAD_PSM_040X050', -15.757, -0.0, 'TOP'), ('2', ['GND'], 'PAD_PSM_040X050', 15.757, -0.0, 'TOP')] [[], []]
+res0 two-pad with a shared PH index: 0
+by phase: {}

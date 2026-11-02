@@ -1,72 +1,42 @@
-# PROGRESS - diag2/ unpowered-DMM plan (GenCAD MS-V397 file vs Lenovo BD3K88 card)
+# PROGRESS - RTX 3060 (Lenovo) unpowered diagnostic plan
+Updated: latest pass (four-wire milliohm mission added). Keep under 60 lines.
 
-GOAL (unchanged since m00001): diagnostic plan for the intermittent Xid-79 fault using ONLY an
-ordinary multimeter on a fully unpowered card. Card-vs-file match UNVERIFIED until G0 passes.
+## Stage 1 - facts (DONE, verified)
+- netlib.py (own .cad parser), facts_check.py -> 117/117 PASS, MISMATCHES []. sha256 93d98782... == oracle. Counts definitions printed in facts.md.
+- Cross-check kept: 1932 components / 1363 nets / 8700 NODE records; GND 2858 pins on 1160 components ("GND 944 members" matches NO definition - reported); NVVDD 848/189; 5V 66; 12V 10; 12V_F 40; 12V_PEX6_8_F1 47; 12V_PEX6_8_INP 7 (J15.6, J15.7, J15.8, RS1.4, C190.1, C191.1, C192.1).
+- J15 VERIFIED through-hole (PAD_S/PAD_R 2.819 mm, INNER layers, mech holes 2.997 mm, 4.200 mm pitch). U518 = 40-pin QFN, 0.4 mm pitch, BOTTOM, pin 41 GND; part number UNKNOWN.
 
-## Stage 1 - facts: DONE, VERIFIED (facts_check.py 117/117 PASS, MISMATCHES [])
-- netlib.py = independent read-only .cad parser; file sha256 == oracle.file_sha256.
-- Counts VERIFIED vs file+oracle: 1932 components, 1363 nets, 8700 NODE records; GND 2858 pins / 1160
-  components; NVVDD 848/189; 5V 66; 12V 10; 12V_F 40; 12V_PEX6_8_F1 47; 12V_PEX6_8_INP 7/5.
-- Disagreements kept, not absorbed: "GND 944 members" fits no definition; oracle `components` omits U6-U13,
-  TP20, TP34 (netlib == MCP there); MCP sections_seen line ranges shifted one section; `12V_PEX8_6_INP`
-  exists nowhere. Geometry VERIFIED: J15 through-hole (Ø2.819 mm holes, 4.200 mm pitch, mech holes Ø2.997 mm);
-  RS1/RS501 pads 1,4 = 1.450x3.400 mm, pads 2,3 = 0.760x0.910 mm; U518 = 40-pin QFN + pin 41 GND, 0.400 mm
-  pitch, BOTTOM, part number UNKNOWN (never named).
+## Stage 2 - part model (DONE, verified)
+- classify: cap 987, res 525, res0 206, ic 52, tp 51, unknown 37, ferrite 27, semi 18, ind 15, connector 9, shunt 5 (=1932). dcr_ohms known only res0=0/res=value; ind/ferrite/shunt None; uH/nH never ohms.
+- bridges.json: RS1 [4,1] USER-ASSERTED (pad areas 4.93 vs 0.692 mm2), RS501 [4,1] INFERRED (same shape, mirrored). Four-pad parts crossed ONLY via bridges. unit_tests.py 39/39 PASS (fixture_mini.cad + real file).
 
-## Stage 2 - part model, bridges, paths: DONE, VERIFIED (unit_tests.py 39/39 PASS)
-- classify() counts (sum 1932): cap 987, res 525, res0 206, ic 52, testpoint 51, unknown 37, ferrite 27,
-  semi 18, ind 15, connector 9, shunt 5. dcr_ohms KNOWN only for res0 (0) and res (file value); ind/ferrite/
-  shunt = None; uH/nH never stored or used as ohms.
-- bridges.json (file padstack areas): RS1 {4,1} USER-ASSERTED, RS501 {4,1} INFERRED; a 4-pad part with an
-  unresolvable 2-large/2-small split gets NO bridge; 27 ferrite beads (3-6 nets) refused, never traversed.
-  paths(a,b,max_parts=3)+same_net(): 773 traversable parts, 580 nets with edges; never crosses ic/semi/cap.
-  fixture_mini.cad (29 lines) + unit_tests.py: 39/39, including the bridges-optional cases.
+## Stage 3 - rules (DONE)
+- rules.py R1-R9 verbatim rule set + rules.r1..r9 text generators; R3 exact sentence enforced.
+- mm_rules.py = the DMM-side milliohm EXTENSIONS (MM-R0/R1/R2/R4-body/R8-body/R9/labels) that make the borrowed meter's extra resolution change HOW a row is read. rules.py untouched.
 
-## Stage 3 - expectation rules R1-R9: DONE (diag2/rules.py)
-- rules.py is the single home of the rules: r1(a,b,net), r2(route,board), r3() (emits R3_SENTENCE exactly),
-  r4(a,kind), r5(extra) with METER, r6(pad_note), r7(), r8(part_ref,board), r9(bridge); plus RULES, SUSPICIOUS,
-  suspicious_if(), limits_text(), CLASS_BASELINE/CLASS_VALUE. gen_tests.py, mk_plan.py and validate.py import
-  rules.py, so the legend and every test row come from the same code. No expected reading is ever typed by hand.
+## Stage 4 - generators (DONE, verified)
+- gen_tests.py -> tests.json 184: G0 17 G1 16 G2 6 G3 22 G4 6 G5 40 G6 12 G7 21 G8 44; rules R1 113 R2 44 R3 8 RECORD_ONLY 7 R7 12. G0 = 5V star on TP13.1 (7 pairs) + GND star + J15 pins.
+- gen_mm.py -> mm_tests.json 71 (MM0 15 MM1 8 MM2 3 MM3 5 MM4 8 MM5 14 MM6 6 MM7 9 MM8 3); mk_mm_sheet.py -> MILLIOHM_SHEET.md 30 rows, per-block rules/mode/next + a "rows not printed" list.
+- gen_milliohm.py -> milliohm_tests.json 40 (M0 3 M1 13 M2 3 M3 9 M4 12; every row authorization AWAITING-INSTRUMENT-CONFIRMATION); mk_milliohm_plan.py -> MILLIOHM_PLAN.md + MILLIOHM_WORKSHEET.md (40 row blocks).
 
-## Stage 4 - gen_tests.py -> tests.json: WRITTEN AND RUN (184 tests, ids unique)
-- Groups implemented and emitted: G0 17 (5V star on TP13.1, GND star, J15.1/2/4), G1 16, G2 6, G3 22 (CN1
-  fingers, RS501 bridge row, 2 RS501 PAIR rows, RS501 -> 12V_F pads), G4 6 (3 kelvin arms + 2 RS1 PAIR rows +
-  RS1.2<->RS1.3 record-only), G5 40, G6 12 (rule R7 rail points), G7 21 (U518 pins 21-30 nets; paths found no
-  passive-only route between the pin-21 and pin-30 nets), G8 44 (repeats of G1-G3, gentle-only).
-- R2 records carry known_ohms + unknown_dcr_parts from the real route/unknown lists (G2 and G3 rows crossing
-  RS1/L45/RS501 show 2); probe text names current/sense pads with file dims + nearest landmark distances.
+## Stage 5 - validators (DONE, 0 FAIL each)
+- validate.py 2362 PASS / 0 FAIL; validate_mm.py 1913 / 0; validate_milliohm.py 3660 / 0.
+- Selfcheck trails: validate_selfcheck.py 6 mutations each caught (exit 1); validate_milliohm_selfcheck.py 8 mutations + baseline, 9 "caught".
 
-## Stage 5 - validate.py: DONE (2362 checks PASS, 0 FAIL, exit 0)
-- Independent .cad re-walk + its own DFS (never reuses gen_tests.py logic); self-checks its parse vs oracle
-  (nets 1363, components 1932, node_records 8700).
-- Checks: probe nets vs file+oracle; R1 only on a shared net; R3 only when its own search finds no route and the
-  exact sentence is present; no uH/nH written as ohms; four-pad traversal names bridge+status; no 0.4 mm IC-pin
-  probe; no numeric rail threshold; G0 all-R1 and first; G8 gentle-only via denial-span scan; solder/touch-up needs
-  BOTH conditions; rendered short line matches its row's full text and unknown_dcr_parts field; bench covers J15.6/7/8
-  and every CN1 12V finger; no "one net"/"sense pad" for pads 1/4 in the bench text.
-- validate_selfcheck.py: 6 deliberate corruptions, each caught (exit 1 each); temp mut_*.json files removed.
+## Stage 6 - documents (DONE)
+- PLAN.md (DMM appendix) + BENCH_SHEET.md (28 rows, legend R1/R2/R3/R5 + procedure + per-block text) via mk_plan.py.
+- MILLIOHM_PLAN.md + MILLIOHM_WORKSHEET.md via mk_milliohm_plan.py; instrument_shortlist.md + instrument_id_wishlist.md record candidate instruments with VERIFIED/SNIPPET/UNKNOWN tags - the borrowed meter's model is still UNKNOWN (no specs invented).
+- Four-wire mission: M0 gate + instrument rows; M1 RS1/RS501 (force-current = large pads 1 and 4; voltage-sense = small pads 2 and 3; pairing UNVERIFIED -> pairing-check rows); M2 L44/L45; M3 the eight phase inductors (in-circuit effective resistance only); M4 low-resistance segments (comparable-segment table only).
 
-## Stage 6 - sheets: DONE (mk_plan.py)
-- PLAN.md 129,874 B / 460 lines (184 rows; full R1-R9 legend + safety near the top). BENCH_SHEET.md 14,552 B /
-  100 lines / 28 rows (cap 30), short legend only: G0 (4 shortest 5V spans, J15.1/2/4 vs TP10.1, TP10-TP11,
-  TP10-TP14) -> G1 (J15.6/7/8 -> C190.1, RS1.4 -> J15.7, RS1.1 -> L45.1) -> G2 (J15.6/7/8 -> L45.2) -> G3 (CN1.A2-A3,
-  A2-B1, A2-B2, A2-B3, RS501.1-4, CN1.A2-C122.1) -> G6 (five rail points). "if suspicious" once per block; rows keep
-  id, probes, net pair, mm, rule + short expected, result column; 10-repeat flicker procedure above G1 (gentle J15
-  body movement only, flicker -> SUSPICIOUS).
-- Revision pass applied to rules.py, gen_tests.py, mk_plan.py, validate.py, PLAN_narrative_*.md, BENCH_SHEET.md:
-  real unknown-DCR counts; discharge = unplug, wait, baseline with probes touched together OFF the card; G6 mode
-  "DC volts: expect about 0 V (card unpowered) | resistance | diode both directions"; pairing rows RECORD_ONLY with
-  CH1_/CH2_ name evidence labelled INFERRED; G7 fine-needle note; prose fixes in (a),(b),(e),(f), section 2; no invented
-  terms; pad roles current/sense + coordinate landmarks.
+## Verified facts used by the four-wire pass
+- RS1/RS501 SHAPE RSENSE_VIRTUAL_04_SMD_2512, DEVICE 0.005ohm, pads 1/4 = 1.45x3.40 mm (force span 6.70 mm), pads 2/3 = 0.76x0.91 mm (5.10 mm). RS1 nets INP/INN/CH2_INP/CH2_INN; RS501 12V / 12V_INN / 12V_CH1_INP / 12V_CH1_INN.
+- L44 1uH_IND_NONRKO_SMD_055X052, pads 1.7x2.5 mm, span 4.59 mm, 12V_INN -> 12V_F. L45 1uH_CHK_S2_8_7X8_1_3, pads 2.896x2.794, span 6.80 mm, 12V_PEX6_8_INN -> 12V_PEX6_8_F1. Eight phase inductors 0.22uH, through-hole pads dia 2.3 mm, span 7.58 mm, pin2 all on NVVDD (848 members, 660 IC pins).
+- Alternate-path model counts: J15 12V path model alternate paths through 12V_F (C* pads); NVVDD phase rows list other-phase + power-stage routes; model has 27 multi-net ferrite-class parts (3-6 nets each) NOT crossed by the model; ICs/semiconductors never crossed.
 
-## Open problems / honest limits
-- File-vs-card match UNVERIFIED until G0 runs on the physical card; nothing measured here (no hardware access) so all
-  numbers are model expectations from the file, never specifications.
-- An unpowered DMM mostly cannot see (e) GPU/GDDR6 BGA joints or load-only faults: static tests can pass while the fault
-  persists; G8 is gentle-only and says so.
-- UNKNOWN: RS1/RS501 sense-to-current pairing (record-only rows, no expected value), U518 part identity, DCR of
-  inductors/ferrites/shunts. Clock and watt numbers are LOCK settings and measured values (model estimates).
+## Open / unresolved
+- Instrument identity UNKNOWN: model, four-terminal Kelvin?, range/step, resolution, accuracy, test currents (200 mA / 1 A are SNIPPET values for a candidate, not this meter), compliance voltage, current reversal / EMF compensation, probe/Kelvin arrangement. Fill instrument_id_wishlist.md before any actuation.
+- G0 calibration still decides the boardview-vs-card match; every four-wire row is gated on it.
+- Oscilloscopes exist only at the university (30 min, card must be carried) -> last step; milliohm meter local (friend, 5 min) -> before the DMM bench pass once identity is recorded.
 
-## NEXT (real next step)
-- STOP GATE 2 printed in this turn, then wait for the user. Real progress needs the user: run G0 on the card and fill
-  the empty results table in BENCH_SHEET.md (and PLAN.md); no reading yet supports or rules out any hypothesis (a)-(f).
+## NEXT
+- Run the bench sheet (BENCH_SHEET.md) first with an ordinary DMM; fill instrument_id_wishlist.md; open the M0 gate; then MILLIOHM_WORKSHEET.md.

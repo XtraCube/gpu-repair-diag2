@@ -19,7 +19,6 @@ Before the first row: unplug the card, wait for it to settle with nothing touchi
 - several ohms above the shorted-probe baseline, or a reading that flickers -> STOP: suspect a boardview/card mismatch or a damaged pad. Do not interpret later G1-G3 results until G0 is resolved; inspect under magnification instead of reworking.
 - several ohms above the shorted-probe baseline, or a reading that flickers -> STOP: suspect a boardview/card mismatch or a damaged J15 pad; inspect, do not rework, until resolved.
 - several ohms above the shorted-probe baseline, or a reading that flickers -> STOP: suspect a boardview/card mismatch or a damaged pad before reading any G1-G3 result.
-
 | # | test id | probe A (touch here) | probe B (touch here) | net A / net B | mm | rule + short expected | reading / verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | G0-5V-TP13.1-TP48.1 | TP13.1 - lab test point TP13 pad 1 | TP48.1 - lab test point TP48 pad 1 | 5V / 5V | 8.59 mm | R1 - same net: continuity near the shorted-probe baseline; record the distance (R1) | (fill in) |
@@ -44,7 +43,6 @@ For each of these rows: touch the two probe points, read, then REPEAT THE TOUCH 
 - several ohms above the shorted-probe baseline, or a reading that flickers -> microscope on the J15 pin joint; then RS1 pad 4 edge
 - several ohms above the shorted-probe baseline, or a reading that flickers -> microscope on RS1 pad 4 and the J15 tail
 - several ohms above the shorted-probe baseline, or a reading that flickers -> microscope on RS1 pad 1 and L45 pad 1
-
 | # | test id | probe A (touch here) | probe B (touch here) | net A / net B | mm | rule + short expected | reading / verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 10 | G1-J15.6-C190.1 | J15.6 - connector J15 pin 6 solder tail | C190.1 - capacitor C190 pad 1 | 12V_PEX6_8_INP / 12V_PEX6_8_INP | 7.27 mm | R1 - same net: continuity near the shorted-probe baseline; record the distance (R1) | (fill in) |
@@ -59,7 +57,6 @@ For each of these rows: touch the two probe points, read, then REPEAT THE TOUCH 
 **If suspicious in this block - stated once, it applies to every row below:**
 - a STABLE reading clearly above nominal + tolerance + probe baseline (not proof of a bad part); a low reading is ambiguous (possible parallel path) -> an OPEN here is not one joint: it can come from RS1, L45, a via or a trace. Run G1 first to localise.
 **Bridges used in this block (rule R9):** RS1 [4<->1] USER-ASSERTED
-
 | # | test id | probe A (touch here) | probe B (touch here) | net A / net B | mm | rule + short expected | reading / verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 15 | G2-J15.6-L45.2 | J15.6 - connector J15 pin 6 solder tail | L45.2 - inductor L45 pad 2 | 12V_PEX6_8_INP / 12V_PEX6_8_F1 | n/a | R2 - model: known_ohms 0, unknown-DCR parts 2, class BASELINE; reading rule in R2 uH/nH never ohms | (fill in) |
@@ -74,7 +71,6 @@ For each of these rows: touch the two probe points, read, then REPEAT THE TOUCH 
 - an OPEN reading across a declared bridge: either a joint is broken or the bridge assumption is wrong -> microscope on RS501 pads 1 and 4; either a joint is broken or the bridge assumption is wrong
 - a STABLE reading clearly above nominal + tolerance + probe baseline (not proof of a bad part); a low reading is ambiguous (possible parallel path) -> G3 local joints first; an OPEN can come from RS501, L44, a via or a trace
 **Bridges used in this block (rule R9):** RS501 [4<->1] INFERRED
-
 | # | test id | probe A (touch here) | probe B (touch here) | net A / net B | mm | rule + short expected | reading / verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 18 | G3-CN1.A2-CN1.A3 | CN1.A2 - slot gold finger, touch lightly, do not scratch | CN1.A3 - slot gold finger, touch lightly, do not scratch | 12V / 12V | 1.0 mm | R1 - same net: continuity near the shorted-probe baseline; record the distance (R1) | (fill in) |
@@ -89,7 +85,6 @@ For each of these rows: touch the two probe points, read, then REPEAT THE TOUCH 
 **Mode for every row in this block:** DC volts: expect about 0 V (card unpowered) | resistance | diode mode (both directions) - qualitative only, no thresholds
 **If suspicious in this block - stated once, it applies to every row below:**
 - no numeric threshold exists for a rail; what is informative is the SELF-consistency of this point across repeats and the diode-mode direction -> compare this point with itself across repeats, never with another board; capacitor charging, junction direction and parallel paths explain drift
-
 | # | test id | probe A (touch here) | probe B (touch here) | net A / net B | mm | rule + short expected | reading / verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 24 | G6-NVVDD-C1094.1-vs-GND | C1094.1 - capacitor C1094 pad 1 | TP601.1 - lab test point TP601 pad 1 | NVVDD / GND | 60.72 mm | R7 - rail-to-ground, qualitative only, both polarities, no thresholds (R7) | (fill in) |

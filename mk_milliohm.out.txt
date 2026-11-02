@@ -1,0 +1,3 @@
+wrote MILLIOHM_PLAN.md: 85306 chars, 151 lines
+wrote MILLIOHM_WORKSHEET.md: 131044 chars, 676 lines, row blocks: 40
+coverage problems: 0

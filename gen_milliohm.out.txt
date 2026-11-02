@@ -1,0 +1,69 @@
+milliohm tests: 40
+groups: {'M0': 3, 'M1': 13, 'M2': 3, 'M3': 9, 'M4': 12}
+kinds: {'gate': 2, 'instrument': 1, 'measurement': 28, 'pairing-check': 6, 'comparison': 2, 'observation': 1}
+all gated: True
+NOTE: finalize: isolation note set for M0-GATE-01
+NOTE: finalize: isolation note set for M0-INSTRUMENT-01
+NOTE: finalize: isolation note set for M0-SUITABILITY-01
+NOTE: finalize: K9 reading meaning added to M1-RS1-BRIDGE-A-B
+NOTE: finalize: K-R9 pairing unverified added to M1-RS1-BRIDGE-A-B
+NOTE: finalize: K9 reading meaning added to M1-RS1-BRIDGE-B-A
+NOTE: finalize: K-R9 pairing unverified added to M1-RS1-BRIDGE-B-A
+NOTE: finalize: K9 reading meaning added to M1-RS501-BRIDGE-A-B
+NOTE: finalize: K-R9 pairing unverified added to M1-RS501-BRIDGE-A-B
+NOTE: finalize: K9 reading meaning added to M1-RS501-BRIDGE-B-A
+NOTE: finalize: K-R9 pairing unverified added to M1-RS501-BRIDGE-B-A
+NOTE: finalize: physical target generated for RS1.1 in M1-CMP-RS1-RS501
+NOTE: finalize: physical target generated for RS1.4 in M1-CMP-RS1-RS501
+NOTE: finalize: physical target generated for RS501.1 in M1-CMP-RS1-RS501
+NOTE: finalize: physical target generated for RS501.4 in M1-CMP-RS1-RS501
+NOTE: finalize: K7 safety added to M1-CMP-RS1-RS501
+NOTE: finalize: K9 reading meaning added to M1-CMP-RS1-RS501
+NOTE: finalize: K-R9 bridge entry added to M1-CMP-RS1-RS501
+NOTE: finalize: orientation facts appended to comparability of M1-CMP-RS1-RS501
+NOTE: finalize: isolation note set for M1-CMP-RS1-RS501
+NOTE: finalize: K7 safety added to M2-L45-4W-DCR
+NOTE: finalize: isolation note set for M2-L45-4W-DCR
+NOTE: finalize: K7 safety added to M2-L44-4W-DCR
+NOTE: finalize: isolation note set for M2-L44-4W-DCR
+NOTE: finalize: physical target generated for L44.1 in M2-CMP-L44-L45
+NOTE: finalize: physical target generated for L44.2 in M2-CMP-L44-L45
+NOTE: finalize: physical target generated for L45.1 in M2-CMP-L44-L45
+NOTE: finalize: physical target generated for L45.2 in M2-CMP-L44-L45
+NOTE: finalize: K7 safety added to M2-CMP-L44-L45
+NOTE: finalize: K9 reading meaning added to M2-CMP-L44-L45
+NOTE: finalize: K3 parallel added to M2-CMP-L44-L45
+NOTE: finalize: orientation facts appended to comparability of M2-CMP-L44-L45
+NOTE: finalize: isolation note set for M2-CMP-L44-L45
+NOTE: finalize: K7 safety added to M3-L21-4W-DCR
+NOTE: finalize: K7 safety added to M3-L16-4W-DCR
+NOTE: finalize: K7 safety added to M3-L22-4W-DCR
+NOTE: finalize: K7 safety added to M3-L18-4W-DCR
+NOTE: finalize: K7 safety added to M3-L24-4W-DCR
+NOTE: finalize: K7 safety added to M3-L14-4W-DCR
+NOTE: finalize: K7 safety added to M3-L26-4W-DCR
+NOTE: finalize: K7 safety added to M3-L13-4W-DCR
+NOTE: finalize: K7 safety added to M3-XPHASE-PATHS
+NOTE: finalize: K9 reading meaning added to M3-XPHASE-PATHS
+NOTE: finalize: K5 no threshold added to M3-XPHASE-PATHS
+NOTE: finalize: K-M3 no defect verdict added to M3-XPHASE-PATHS
+NOTE: finalize: isolation note set for M3-XPHASE-PATHS
+NOTE: finalize: K7 safety added to M4-J156-INP-C191
+NOTE: finalize: K10 segment geometry added to M4-J156-INP-C191
+NOTE: finalize: K7 safety added to M4-J157-INP-C190
+NOTE: finalize: K10 segment geometry added to M4-J157-INP-C190
+NOTE: finalize: K7 safety added to M4-J158-INP-C192
+NOTE: finalize: K10 segment geometry added to M4-J158-INP-C192
+NOTE: finalize: K10 segment geometry added to M4-CN1A2-F-C183
+NOTE: finalize: K10 segment geometry added to M4-CN1A3-F-C183
+NOTE: finalize: K10 segment geometry added to M4-CN1B1-F-C183
+NOTE: finalize: K10 segment geometry added to M4-CN1B2-F-C183
+NOTE: finalize: K10 segment geometry added to M4-CN1B3-F-C183
+NOTE: finalize: K7 safety added to M4-RS1-TO-L45
+NOTE: finalize: K10 segment geometry added to M4-RS1-TO-L45
+NOTE: finalize: K7 safety added to M4-RS501-TO-L44
+NOTE: finalize: K10 segment geometry added to M4-RS501-TO-L44
+NOTE: finalize: K7 safety added to M4-L452-TO-C119
+NOTE: finalize: K10 segment geometry added to M4-L452-TO-C119
+NOTE: finalize: K7 safety added to M4-L442-TO-C122
+NOTE: finalize: K10 segment geometry added to M4-L442-TO-C122
