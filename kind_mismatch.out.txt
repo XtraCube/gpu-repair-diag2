@@ -1,0 +1,23 @@
+refs compared: 1932
+agree (label identical): 9
+
+label pairs (mine -> MCP kind), refs sample:
+  cap         capacitor                987 DIFF  ['C1', 'C10', 'C100', 'C1000', 'C1001', 'C1002', 'C1003', 'C1004', 'C1005', 'C1006']
+  res         resistor                 517 DIFF  ['C588', 'C647', 'C766', 'LB1', 'LB2', 'LB3', 'LB4', 'LB5', 'LB501', 'LB502']
+  res0        resistor                 206 DIFF  ['R100', 'R101', 'R103', 'R117', 'R129', 'R13', 'R130', 'R131', 'R132', 'R133']
+  testpoint   test_point                51 DIFF  ['TP10', 'TP11', 'TP12', 'TP13', 'TP14', 'TP15', 'TP16', 'TP19', 'TP20', 'TP21']
+  ic          integrated_circuit        44 DIFF  ['G1', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'Q547']
+  ferrite     ferrite_bead              27 DIFF  ['Q10', 'Q12', 'Q13', 'Q3', 'Q501', 'Q502', 'Q503', 'Q504', 'Q507', 'Q509']
+  ind         inductor                  15 DIFF  ['L1', 'L10', 'L13', 'L14', 'L16', 'L18', 'L21', 'L22', 'L24', 'L26']
+  unknown     mounting_hole             14 DIFF  ['MEC10', 'MEC11', 'MEC12', 'MEC13', 'MEC14', 'MEC15', 'MEC2', 'MEC3', 'MEC4', 'MEC5']
+  semi        unknown                   12 DIFF  ['D3', 'D5', 'D502', 'D503', 'D507', 'D508', 'D509', 'D510', 'D511', 'D512']
+  unknown     ferrite_bead              12 DIFF  ['Q1', 'Q11', 'Q2', 'Q505', 'Q512', 'Q517', 'Q523', 'Q524', 'Q528', 'Q529']
+  ic          unpopulated_marker         8 DIFF  ['FM1', 'FM2', 'FM3', 'FM4', 'FM5', 'FM6', 'FM7', 'FM8']
+  res         unknown                    8 DIFF  ['R17', 'R18', 'R19', 'R791', 'R819', 'R848', 'R858', 'R863']
+  unknown     integrated_circuit         8 DIFF  ['J18', 'J19', 'U14', 'U4', 'U5', 'U514', 'U515', 'Y1']
+  connector   connector                  7 same  ['CN1', 'J1', 'J15', 'J2', 'J3', 'J4', 'J5']
+  semi        integrated_circuit         6 DIFF  ['D1', 'D2', 'D4', 'D501', 'D504', 'D505']
+  shunt       virtual_placeholder        5 DIFF  ['RS1', 'RS2', 'RS3', 'RS4', 'RS501']
+  connector   integrated_circuit         2 DIFF  ['J10', 'J11']
+  unknown     unknown                    2 same  ['J16', 'J17']
+  unknown     virtual_placeholder        1 DIFF  ['VS501']

@@ -1,0 +1,126 @@
+  RS1 shape RSENSE_VIRTUAL_04_SMD_2512: pads=[('1', 'PAD_PSM_145X340SH'), ('2', 'PAD_PSM_076X091R_OFFSET'), ('3', 'PAD_PSM_076X091R_OFFSET'), ('4', 'PAD_PSM_145X340SH')] mm={'1': (1.45, 3.4), '2': (0.76, 0.91), '3': (0.76, 0.91), '4': (1.45, 3.4)}
+  RS501 shape RSENSE_VIRTUAL_04_SMD_2512: pads=[('1', 'PAD_PSM_145X340SH'), ('2', 'PAD_PSM_076X091R_OFFSET'), ('3', 'PAD_PSM_076X091R_OFFSET'), ('4', 'PAD_PSM_145X340SH')] mm={'1': (1.45, 3.4), '2': (0.76, 0.91), '3': (0.76, 0.91), '4': (1.45, 3.4)}
+  RS3 shape RSENSE_VIRTUAL_04_SMD_1206_B: pads=[('1', 'PAD_PSM_165X170SH_RR'), ('2', 'PAD_PSM_076X091R_OFFSET'), ('3', 'PAD_PSM_076X091R_OFFSET'), ('4', 'PAD_PSM_165X170SH_RR')] mm={'1': (1.65, 1.7), '2': (0.76, 0.91), '3': (0.76, 0.91), '4': (1.65, 1.7)}
+
+== facts_check: 117/117 PASS ==
+
+-- all items (compact) --
+PASS file sha256 == oracle.file_sha256
+PASS file size (bytes) sane/consistent
+PASS count components: task list
+PASS count components: 3-way
+PASS count nets: task list
+PASS count nets: 3-way
+PASS count node_records: task list
+PASS count node_records: 3-way
+PASS "GND 944 members" earlier-run claim matches NO definition
+PASS net_stats GND: pins vs task list
+PASS net_stats GND: components vs task list
+PASS net_stats GND: pins 3-way
+PASS net_stats NVVDD: pins vs task list
+PASS net_stats NVVDD: components vs task list
+PASS net_stats NVVDD: pins 3-way
+PASS net_stats 5V: pins vs task list
+PASS net_stats 5V: components vs task list
+PASS net_stats 5V: pins 3-way
+PASS net_stats 12V: pins vs task list
+PASS net_stats 12V: components vs task list
+PASS net_stats 12V: pins 3-way
+PASS net_stats 12V_F: pins vs task list
+PASS net_stats 12V_F: components vs task list
+PASS net_stats 12V_F: pins 3-way
+PASS net_stats 12V_PEX6_8_F1: pins vs task list
+PASS net_stats 12V_PEX6_8_F1: components vs task list
+PASS net_stats 12V_PEX6_8_F1: pins 3-way
+PASS net_stats 12V_PEX6_8_INP: pins vs task list
+PASS net_stats 12V_PEX6_8_INP: components vs task list
+PASS net_stats 12V_PEX6_8_INP: pins 3-way
+PASS J15 pin->net map 3-way
+PASS RS1 pin->net map 3-way
+PASS L45 pin->net map 3-way
+PASS L44 pin->net map 3-way
+PASS RS501 pin->net map 3-way
+PASS R276 pin->net map 3-way
+PASS R261 pin->net map 3-way
+PASS R275 pin->net map 3-way
+PASS CN1 pin->net map 3-way
+PASS U518 pin->net map 3-way
+PASS C190 pin->net map 3-way
+PASS C191 pin->net map 3-way
+PASS C192 pin->net map 3-way
+PASS TP601 pin->net map 3-way
+PASS U6 pin->net map netlib==MCP (oracle has NO entry for U6)
+PASS U7 pin->net map netlib==MCP (oracle has NO entry for U7)
+PASS U8 pin->net map netlib==MCP (oracle has NO entry for U8)
+PASS U9 pin->net map netlib==MCP (oracle has NO entry for U9)
+PASS U10 pin->net map netlib==MCP (oracle has NO entry for U10)
+PASS U11 pin->net map netlib==MCP (oracle has NO entry for U11)
+PASS U12 pin->net map netlib==MCP (oracle has NO entry for U12)
+PASS U13 pin->net map netlib==MCP (oracle has NO entry for U13)
+PASS TP20 pin->net map netlib==MCP (oracle has NO entry for TP20)
+PASS TP34 pin->net map netlib==MCP (oracle has NO entry for TP34)
+PASS J15.1 net vs task list
+PASS J15.1 net contains '*' literally where the task shows '*'
+PASS J15.2 net vs task list
+PASS J15.2 net contains '*' literally where the task shows '*'
+PASS J15.3 net vs task list
+PASS J15.3 net contains '*' literally where the task shows '*'
+PASS J15.4 net vs task list
+PASS J15.4 net contains '*' literally where the task shows '*'
+PASS J15.5 net vs task list
+PASS J15.5 net contains '*' literally where the task shows '*'
+PASS J15.6 net vs task list
+PASS J15.6 net contains '*' literally where the task shows '*'
+PASS J15.7 net vs task list
+PASS J15.7 net contains '*' literally where the task shows '*'
+PASS J15.8 net vs task list
+PASS J15.8 net contains '*' literally where the task shows '*'
+PASS net 12V_PEX6_8_INP full member list 3-way
+PASS net 12V_PEX6_8_INN full member list 3-way
+PASS net 12V_PEX6_8_CH2_INN full member list 3-way
+PASS net 12V_PEX6_8_CH2_INP full member list 3-way
+PASS net 12V full member list 3-way
+PASS net 12V_INN full member list 3-way
+PASS net 12V_CH1_INN full member list 3-way
+PASS net 12V_CH1_INP full member list 3-way
+PASS 12V_PEX6_8_INP has 7 members as the task says (J15.6/7/8, RS1.4, C190/191/192.1)
+PASS '12V_PEX8_6_INP' does NOT exist (swapped-digit name)
+PASS MCP agrees 12V_PEX8_6_INP is absent (error + no members)
+PASS RS1: no net carries two RS1 pads (file gives NO internal pad connection)
+PASS 12V_PEX6_8_INN = exactly RS1.1 + L45.1
+PASS J15 connector padstacks show a hole through the board (TOP+BOTTOM+INNER layers)
+PASS U7 takes 12V_PEX6_8_F1 (from J15)
+PASS U8 takes 12V_PEX6_8_F1 (from J15)
+PASS U9 takes 12V_PEX6_8_F1 (from J15)
+PASS U10 takes 12V_PEX6_8_F1 (from J15)
+PASS U11 takes 12V_PEX6_8_F1 (from J15)
+PASS U6 takes 12V_F (from slot plug CN1)
+PASS U12 takes 12V_F (from slot plug CN1)
+PASS U13 takes 12V_F (from slot plug CN1)
+PASS CN1.A2 on net 12V
+PASS CN1.A3 on net 12V
+PASS CN1.B1 on net 12V
+PASS CN1.B2 on net 12V
+PASS CN1.B3 on net 12V
+PASS RS501 is the slot-side shunt (0.005ohm)
+PASS U518 pad count (40 perimeter + exposed centre pad)
+PASS U518 pin 41 on GND
+PASS U518 layer BOTTOM
+PASS U518 pinmap vs oracle.u518_pinmap
+PASS U518 0.4 mm pitch (from shape name P040 AND pad geometry)
+PASS U518 part number UNKNOWN (DEVICE/marking string is not a part number)
+PASS phases (8) regenerated from file == oracle.phases_from_file
+PASS all eight phase inductors are 0.22uH with pin 2 on NVVDD
+PASS all eight inductor pin 2 nets == NVVDD
+PASS MCP item net PS_NVVDD_LLTH == file == oracle
+PASS MCP item net PS_NVVDD_EN_R == file == oracle
+PASS MCP item net PFM_PF_BSOK_RC_B == file == oracle
+PASS MCP item net 12V_CH1_INP == file == oracle
+PASS MCP item net 12V_INN == file == oracle
+PASS MCP item component L45 == file == oracle
+PASS MCP item component R60 == file == oracle
+PASS MCP item component C192 == file == oracle
+PASS MCP item component R857 == file == oracle
+PASS MCP item component R661 == file == oracle
+
+MISMATCHES: []

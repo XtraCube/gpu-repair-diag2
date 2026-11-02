@@ -1,0 +1,9 @@
+validator parse nets: got 1363, oracle 1363
+validator parse components: got 1932, oracle 1932
+validator parse node_records: got 8700, oracle 8700
+validate: 2362 checks PASS, 0 FAIL
+fail total: 0
+groups: {'G0': 17, 'G1': 16, 'G2': 6, 'G3': 22, 'G4': 6, 'G5': 40, 'G6': 12, 'G7': 21, 'G8': 44}
+rules: {'R1': 113, 'R2': 44, 'R3': 8, 'RECORD_ONLY': 7, 'R7': 12}
+malformed (not clean two-terminal): 27
+rails probed: ['12V', '12V_F', '12V_PEX6_8_F1', '12V_PEX6_8_INN', '12V_PEX6_8_INP', '5V', 'NVVDD']

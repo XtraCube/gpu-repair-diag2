@@ -1,0 +1,52 @@
+tests: 184
+groups: {'G0': 17, 'G1': 16, 'G2': 6, 'G3': 22, 'G4': 6, 'G5': 40, 'G6': 12, 'G7': 21, 'G8': 44}
+rules: {'R1': 113, 'R2': 44, 'R3': 8, 'RECORD_ONLY': 7, 'R7': 12}
+ids unique: True
+NOTE: G0: net `5V` has 66 members; 8 are test points: ['TP13.1', 'TP16.1', 'TP25.1', 'TP31.1', 'TP39.1', 'TP48.1', 'TP51.1', 'TP60.1']
+NOTE: G0: 5V calibration is a STAR on one reference test point (TP13.1); 7 pairs instead of all 28
+NOTE: G0: net `GND` has 2858 members; 25 are test points; using 8 of them as a star
+NOTE: G0 tests are emitted first and must be run before G1-G3
+NOTE: G1: `12V_PEX6_8_INP` capacitor pads: ['C191.1', 'C190.1', 'C192.1']
+NOTE: G1: J15 padstack check is printed below - through-hole or SMD decides the plan's rework rule
+NOTE: G2: `12V_PEX6_8_F1` capacitor pads (first 3): ['C119.1', 'C121.1', 'C123.1']
+NOTE: G3: CN1 fingers on `12V`: ['A2', 'A3', 'B1', 'B2', 'B3']
+NOTE: G4: paths('RS1.2','RS1.3') -> none (no bridge entry pairs these)
+NOTE: G5: nets per tag found by regex: VDD=8, BOOT=8, SNUB=8, TMON=8, ZCD=8, PH=8
+NOTE: G5: 0-ohm parts with exactly two pads: 206
+NOTE: G5-PH1-BOOT: net `PS_NVVDD_BOOT_PH1` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH2-BOOT: net `PS_NVVDD_BOOT_PH2` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH3-BOOT: net `PS_NVVDD_BOOT_PH3` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH4-BOOT: net `PS_NVVDD_BOOT_PH4` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH5-BOOT: net `PS_NVVDD_BOOT_PH5` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH6-BOOT: net `PS_NVVDD_BOOT_PH6` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH7-BOOT: net `PS_NVVDD_BOOT_PH7` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5-PH8-BOOT: net `PS_NVVDD_BOOT_PH8` has 1 probeable member, so no same-net pad pair exists
+NOTE: G5: the eight nets PS_NVVDD_PHASE1..8 each reach `NVVDD` through their own inductor (phase 1: L21, DEVICE 0.22uH); because all eight share `NVVDD` they read about the same as each other and are NOT a phase-to-phase comparison
+NOTE: G6: `NVVDD` has 170 probeable members; probing the first 2
+NOTE: G6: `12V_PEX6_8_INP` has 3 probeable members; probing the first 2
+NOTE: G6: `12V_PEX6_8_F1` has 18 probeable members; probing the first 2
+NOTE: G6: `12V` has 4 probeable members; probing the first 2
+NOTE: G6: `12V_F` has 10 probeable members; probing the first 2
+NOTE: G6: `5V` has 22 probeable members; probing the first 2
+NOTE: G7: U518 pin 21 nets ['PS_NVVDD_CSNSUM']; 1 passive pads on them, first few ['R859.2']
+NOTE: G7: U518 pin 22 nets ['PS_NVVDD_CSPSUM']; 12 passive pads on them, first few ['C1195.2', 'C1197.2', 'R937.2', 'R833.1', 'R873.1', 'R888.1']
+NOTE: G7: U518 pin 23 nets ['PS_NVVDD_OP9']; 6 passive pads on them, first few ['R832.2', 'R837.2', 'R941.1', 'R932.1', 'R947.2', 'R933.1']
+NOTE: G7: U518 pin 24 nets ['PS_NVVDD_OP8']; 3 passive pads on them, first few ['R908.2', 'R923.1', 'R933.2']
+NOTE: G7: U518 pin 25 nets ['PS_NVVDD_IMON']; 3 passive pads on them, first few ['C1189.2', 'C1191.1', 'R918.1']
+NOTE: G7: U518 pin 26 nets ['PS_NVVDD_LLTH']; 3 passive pads on them, first few ['R890.1', 'R897.2', 'R906.1']
+NOTE: G7: U518 pin 27 nets ['PS_NVVDD_OP7']; 3 passive pads on them, first few ['C1178.1', 'R880.1', 'R885.2']
+NOTE: G7: U518 pin 28 nets ['PS_NVVDD_OP6']; 3 passive pads on them, first few ['C1169.1', 'R868.2', 'R877.2']
+NOTE: G7: U518 pin 29 nets ['PS_NVVDD_OP5']; 6 passive pads on them, first few ['C1181.1', 'C1170.1', 'R876.1', 'R875.1', 'R899.1', 'R877.1']
+NOTE: G7: U518 pin 30 nets ['PS_NVVDD_COMP']; 3 passive pads on them, first few ['C1181.2', 'C1160.1', 'C1166.2']
+NOTE: G7: pins 21->22 practical pad pairs within 15 mm: 10 (3 emitted max)
+NOTE: G7: pins 22->23 practical pad pairs within 15 mm: 38 (3 emitted max)
+NOTE: G7: pins 23->24 practical pad pairs within 15 mm: 18 (3 emitted max)
+NOTE: G7: pins 24->25 practical pad pairs within 15 mm: 9 (3 emitted max)
+NOTE: G7: pins 25->26 practical pad pairs within 15 mm: 9 (3 emitted max)
+NOTE: G7: pins 26->27 practical pad pairs within 15 mm: 9 (3 emitted max)
+NOTE: G7: pins 27->28 practical pad pairs within 15 mm: 9 (3 emitted max)
+NOTE: G7: pins 28->29 practical pad pairs within 15 mm: 18 (3 emitted max)
+NOTE: G7: pins 29->30 practical pad pairs within 15 mm: 18 (3 emitted max)
+NOTE: G7: passive-only routes found by paths() between pin-21 and pin-30 nets: [] (listed separately; all exploratory)
+NOTE: G7: the first electrical baseline is the CURRENT post-cleaning state of this side - record and keep it
+NOTE: G8: 44 repeats of G1-G3, continuity then min/max, card flat and fully supported

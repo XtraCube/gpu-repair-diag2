@@ -1,0 +1,15 @@
+mut_a.json: mutated test[0] -> 4 failures (expect >=1); exit=1
+    FAIL G0-5V-TP13.1-TP16.1 probe_a exists: TP601.99 has no NODE record in the .cad
+    FAIL G0-5V-TP13.1-TP16.1 net_a matches file: net_a 5V not a net of TP601.99 (file: [])
+mut_b.json: mutated test[0] -> 1 failures (expect >=1); exit=1
+    FAIL all G0 are rule R1: G0-5V-TP13.1-TP16.1
+mut_c.json: mutated test[0] -> 1 failures (expect >=1); exit=1
+    FAIL G0-5V-TP13.1-TP16.1 no numeric rail threshold: a shorted/open threshold with a number appears on a rail test
+mut_d.json: mutated test[0] -> 1 failures (expect >=1); exit=1
+    FAIL G0-5V-TP13.1-TP16.1 no uH/nH value written as ohms: uH value 0.22 written next to an ohm unit
+mut_e.json: mutated test[0] -> 4 failures (expect >=1); exit=1
+    FAIL G0-5V-TP13.1-TP16.1 net_a matches file: net_a 5V not a net of RS501.1 (file: ['12V'])
+    FAIL G0-5V-TP13.1-TP16.1 net_b matches file: net_b 5V not a net of RS501.4 (file: ['12V_INN'])
+mut_f.json: mutated test[0] -> 4 failures (expect >=1); exit=1
+    FAIL G0-5V-TP13.1-TP16.1 G8 lists the forbidden list: the not-allowed list must be explicit
+    FAIL G0-5V-TP13.1-TP16.1 G8 is gentle only: forbidden action outside a denial clause: ['press']

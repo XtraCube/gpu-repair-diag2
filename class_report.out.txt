@@ -1,0 +1,71 @@
+total components: 1932
+  cap: 987
+    devices sample: ['0.1uF', '0.22uF', '1.5nF', '100pF', '100uF', '100uF_C_P2_5_D6_3_H9', '10nF', '10pF'] n_devices 38
+  res: 525
+    devices sample: ['1.8ohm', '100k', '100k_B25/50=4250K', '100k_B25/85=4550K', '100ohm', '10Kohm', '10k', '11.3k'] n_devices 84
+  res0: 206
+    devices sample: ['0R', '0ohm', '0ohm_0603', '0ohm_0805', '0ohm_1206'] n_devices 5
+  ic: 52
+    devices sample: ['2V', '2V_QFN040Q_P040_0050_T035X035_VIAS', '74AUP1G57GM', 'N-PK616BA_PDFN8-HF', 'N-PK698SA_PDFN8-HF', 'OPT', 'U_AND_2IN', 'U_AUX_DDC_INTERFACE'] n_devices 24
+  testpoint: 51
+    devices sample: ['LABTESTPOINT', 'LABTESTPOINT_LTPT050C'] n_devices 2
+  unknown: 37
+    devices sample: ['0.6V', '0.807V', '27MHz', '3.3V', 'MOUNTING_HOLE', 'MOUNTING_HOLE_H_R220D125', 'Q_NPN', 'Q_NPN_SOT23'] n_devices 12
+  ferrite: 27
+    devices sample: ['Q_FET_N_ENH', 'Q_FET_N_ENH#1', 'Q_FET_N_ENH_DFET_SMD_032X033', 'Q_FET_N_ENH_SOT323', 'Q_FET_N_ENH_SOT323_D', 'Q_FET_P_ENH'] n_devices 6
+  semi: 18
+    devices sample: ['D', 'D_3PIN_AA', 'D_3PIN_CC', 'D_3PIN_CC_SOT23', 'D_ESD', 'D_SCHOTTKY'] n_devices 6
+  ind: 15
+    devices sample: ['0.15uH', '0.22uH', '1uH', '1uH_CHK_S2_8_7X8_1_3', '1uH_IND_NONRKO_SMD_055X052', '4.7uH'] n_devices 6
+  connector: 9
+    refs: ['CN1', 'J1', 'J10', 'J11', 'J15', 'J2', 'J3', 'J4', 'J5']
+    devices sample: ['CON_DISPLAYPORT', 'CON_HDMI', 'CON_PCI_EXPRESS', 'HDR_1X4', 'PWRCONN8P_BLACK-RH-7'] n_devices 5
+  shunt: 5
+    refs: ['RS1', 'RS2', 'RS3', 'RS4', 'RS501']
+    devices sample: ['0.001ohm', '0.005ohm'] n_devices 2
+
+unknown refs: 37
+  DEVICE MOUNTING_HOLE_H_R220D125: 10 -> ['MEC10', 'MEC11', 'MEC2', 'MEC3', 'MEC4', 'MEC5', 'MEC6', 'MEC7', 'MEC8', 'MEC9']
+  DEVICE Q_NPN: 6 -> ['Q1', 'Q505', 'Q512', 'Q517', 'Q524', 'Q529']
+  DEVICE Q_NPN_SOT23: 5 -> ['Q2', 'Q523', 'Q528', 'Q530', 'Q7']
+  DEVICE MOUNTING_HOLE: 4 -> ['MEC12', 'MEC13', 'MEC14', 'MEC15']
+  DEVICE 0.6V: 2 -> ['U14', 'U4']
+  DEVICE 3.3V: 2 -> ['U514', 'U515']
+  DEVICE X_PIN1*2: 2 -> ['J16', 'J17']
+  DEVICE impedence: 2 -> ['J18', 'J19']
+  DEVICE 0.807V: 1 -> ['U5']
+  DEVICE 27MHz: 1 -> ['Y1']
+  DEVICE Q_NPN_SOT323_D: 1 -> ['Q11']
+  DEVICE VIRTUAL_SHORT: 1 -> ['VS501']
+
+ferrite refs: ['Q10', 'Q12', 'Q13', 'Q3', 'Q501', 'Q502', 'Q503', 'Q504', 'Q507', 'Q509', 'Q510', 'Q511'] 27
+semi refs: ['D1', 'D2', 'D3', 'D4', 'D5', 'D501', 'D502', 'D503', 'D504', 'D505', 'D507', 'D508', 'D509', 'D510', 'D511', 'D512', 'D513', 'D514'] 18
+shunt refs: ['RS1', 'RS2', 'RS3', 'RS4', 'RS501']
+
+with json dump of counts: { "cap": 987, "res": 525, "res0": 206, "ic": 52, "testpoint": 51, "unknown": 37, "ferrite": 27, "semi": 18, "ind": 15, "connector": 9, "shunt": 5 }
+
+traversable-class parts (res0/res/ind/ferrite): 773
+bridges.json entries: ['RS1', 'RS501'] = 2
+nets with at least one passive edge: 580
+directed edge records: 1496
+malformed (not a clean two-terminal part, refused): 27
+  Q509 ferrite nets=5 pins=6
+  Q510 ferrite nets=5 pins=6
+  Q511 ferrite nets=5 pins=6
+  Q513 ferrite nets=5 pins=6
+  Q514 ferrite nets=5 pins=6
+  Q518 ferrite nets=5 pins=6
+  Q519 ferrite nets=5 pins=6
+  Q520 ferrite nets=5 pins=6
+  Q521 ferrite nets=5 pins=6
+  Q522 ferrite nets=5 pins=6
+  Q525 ferrite nets=5 pins=6
+  Q526 ferrite nets=5 pins=6
+  Q527 ferrite nets=5 pins=6
+  Q6 ferrite nets=5 pins=6
+  Q12 ferrite nets=4 pins=6
+  Q503 ferrite nets=4 pins=6
+  Q504 ferrite nets=4 pins=6
+  Q515 ferrite nets=4 pins=6
+  Q10 ferrite nets=3 pins=5
+  Q13 ferrite nets=3 pins=3

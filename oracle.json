@@ -1,0 +1,1443 @@
+{
+ "_about": "Independent oracle generated from the .cad by a separate parser. READ-ONLY. Your code must agree with every entry. Do not edit, regenerate or 'fix' this file.",
+ "file_sha256": "93d98782a5e9e35556eb6251899c3e36236771d8dab2f0bd64d478bfb560346c",
+ "counts": {
+  "components": 1932,
+  "nets": 1363,
+  "node_records": 8700,
+  "definitions": {
+   "node_records": "number of NODE lines under all SIGNAL blocks (one per pin-on-net)",
+   "pins": "distinct (ref,pin) pairs on the net",
+   "components": "distinct refs on the net"
+  }
+ },
+ "net_stats": {
+  "GND": {
+   "pins": 2858,
+   "components": 1160
+  },
+  "NVVDD": {
+   "pins": 848,
+   "components": 189
+  },
+  "5V": {
+   "pins": 66,
+   "components": 66
+  },
+  "12V": {
+   "pins": 10,
+   "components": 6
+  },
+  "12V_F": {
+   "pins": 40,
+   "components": 28
+  },
+  "12V_PEX6_8_F1": {
+   "pins": 47,
+   "components": 27
+  },
+  "12V_PEX6_8_INP": {
+   "pins": 7,
+   "components": 5
+  }
+ },
+ "nets_full": {
+  "12V_PEX6_8_INP": [
+   "C190.1",
+   "C191.1",
+   "C192.1",
+   "J15.6",
+   "J15.7",
+   "J15.8",
+   "RS1.4"
+  ],
+  "12V_PEX6_8_INN": [
+   "L45.1",
+   "RS1.1"
+  ],
+  "12V_PEX6_8_CH2_INN": [
+   "R275.2",
+   "RS1.2"
+  ],
+  "12V_PEX6_8_CH2_INP": [
+   "R261.1",
+   "R276.2",
+   "RS1.3"
+  ],
+  "12V": [
+   "C1099.1",
+   "C1100.1",
+   "C1102.1",
+   "C1103.1",
+   "CN1.A2",
+   "CN1.A3",
+   "CN1.B1",
+   "CN1.B2",
+   "CN1.B3",
+   "RS501.1"
+  ],
+  "12V_INN": [
+   "L44.1",
+   "RS501.4"
+  ],
+  "12V_CH1_INN": [
+   "R273.2",
+   "RS501.3"
+  ],
+  "12V_CH1_INP": [
+   "R272.2",
+   "R274.1",
+   "RS501.2"
+  ],
+  "PS_NVVDD_CSNSUM": [
+   "R859.2",
+   "U518.21"
+  ],
+  "PS_NVVDD_CSPSUM": [
+   "C1195.2",
+   "C1197.2",
+   "R833.1",
+   "R873.1",
+   "R888.1",
+   "R907.1",
+   "R924.2",
+   "R931.1",
+   "R934.1",
+   "R937.2",
+   "R939.1",
+   "R944.1",
+   "U518.22"
+  ],
+  "PS_NVVDD_IMON": [
+   "C1189.2",
+   "C1191.1",
+   "R918.1",
+   "U518.25"
+  ],
+  "PS_NVVDD_LLTH": [
+   "R890.1",
+   "R897.2",
+   "R906.1",
+   "U518.26"
+  ],
+  "PS_NVVDD_COMP": [
+   "C1160.1",
+   "C1166.2",
+   "C1181.2",
+   "U518.30"
+  ],
+  "PS_NVVDD_PGOOD": [
+   "R14.1",
+   "R15.1",
+   "R9.1",
+   "U1.2",
+   "U518.38"
+  ],
+  "PS_NVVDD_EN_R": [
+   "C1156.2",
+   "Q515.3",
+   "R782.1",
+   "R813.2",
+   "R822.1",
+   "R825.2",
+   "U518.36"
+  ],
+  "PS_NVVDD_PSI_R": [
+   "R814.2",
+   "R815.1",
+   "R817.2",
+   "U518.37"
+  ],
+  "IFPC_TXD2*": [
+   "C45.1",
+   "C53.1",
+   "G1.BK20"
+  ],
+  "PEX_TXX7": [
+   "C1071.1",
+   "CN1.A47"
+  ],
+  "FBC_CMD34": [
+   "G1.D32",
+   "M7.J4"
+  ],
+  "IFPD_AUX_C*": [
+   "C1180.2",
+   "C1196.1",
+   "D512.1",
+   "J3.17",
+   "Q526.1",
+   "R929.2"
+  ],
+  "3V3_SENSE": [
+   "C561.1",
+   "R561.1",
+   "R562.2",
+   "U503.2"
+  ],
+  "PS_NVVDD_VSWH_PH5": [
+   "C109.1",
+   "U13.7"
+  ],
+  "U250_FAN_TACH": [
+   "R61273.1",
+   "U250.4"
+  ],
+  "PEX_RX7": [
+   "CN1.B45",
+   "G1.BP39"
+  ],
+  "FBA_D39": [
+   "G1.BD49",
+   "M1.U2"
+  ],
+  "FBB_CMD51": [
+   "G1.E56",
+   "M4.K11"
+  ],
+  "PEX_TX3*": [
+   "C1083.2",
+   "G1.BK34"
+  ],
+  "DP1_MODE": [
+   "C2.1",
+   "Q1.6",
+   "Q521.2",
+   "Q521.5",
+   "Q526.2",
+   "Q526.5",
+   "R3.1",
+   "R6.2"
+  ],
+  "FBC_WCK01*": [
+   "G1.J13",
+   "M6.R5"
+  ],
+  "DP1_MODE_C": [
+   "J3.13",
+   "R863.1",
+   "R874.2"
+  ],
+  "FBD_D22": [
+   "G1.AE5",
+   "M2.N13"
+  ],
+  "INPUT_PEX6_8_DT1_R*": [
+   "C1078.1",
+   "D505.2",
+   "R694.1",
+   "R696.2"
+  ],
+  "PS_NVVDD_AND_IN2": [
+   "R771.2",
+   "R778.2",
+   "R782.2",
+   "U516.2"
+  ],
+  "DP_PWR_EF": [
+   "C11.1",
+   "C1185.1",
+   "C12.1",
+   "C15.1",
+   "C16.1",
+   "C310.1",
+   "C68.1",
+   "C8.1",
+   "J1.20",
+   "J2.20",
+   "R12.1",
+   "R900.1",
+   "R919.1",
+   "U2.10",
+   "U22.1"
+  ],
+  "FBB_D48": [
+   "G1.D52",
+   "M4.U13"
+  ],
+  "PS_IPS1_CPP": [
+   "C769.1",
+   "U506.3"
+  ],
+  "FBD_D29": [
+   "G1.AL10",
+   "M2.A12"
+  ],
+  "FBC_CMD20": [
+   "G1.A16",
+   "M6.L12"
+  ],
+  "IFPC_TXD1_C1*": [
+   "C57.2",
+   "J5.6",
+   "R29.1"
+  ],
+  "FBD_D36": [
+   "G1.T3",
+   "M5.V3"
+  ],
+  "PS_NVVDD_AND_VCC": [
+   "C1135.1",
+   "R754.2",
+   "R774.2",
+   "U516.5"
+  ],
+  "PEX_PRSNT2_B_RC": [
+   "C205.2",
+   "R190.1"
+  ],
+  "PEX_TXX10*": [
+   "C1058.1",
+   "CN1.A61"
+  ],
+  "PS_NVVDD_OVR_PWM6": [
+   "R780.1",
+   "R93.2",
+   "U518.6"
+  ],
+  "FBB_CMD52": [
+   "G1.B54",
+   "M4.M11"
+  ],
+  "FBA_CMD37": [
+   "G1.BG56",
+   "M1.J5"
+  ],
+  "PEX_RSVD3": [
+   "C200.1",
+   "CN1.A19"
+  ],
+  "FBB_CMD0": [
+   "G1.B37",
+   "M8.J4"
+  ],
+  "FBB_CMD44": [
+   "G1.K56",
+   "M4.G10",
+   "R613.2"
+  ],
+  "1V8_HV_AIN_RC": [
+   "C89.1",
+   "R39.2",
+   "R42.1",
+   "R51.1"
+  ],
+  "PFM_PF_BSOK_RC_B": [
+   "C293.1",
+   "Q11.1",
+   "R283.2"
+  ],
+  "FBA_CMD2": [
+   "G1.AB55",
+   "M3.J3"
+  ],
+  "FBC_D2": [
+   "G1.F8",
+   "M6.U3"
+  ],
+  "FBA_WCK01": [
+   "G1.AE48",
+   "M3.R4"
+  ],
+  "FBB_D24": [
+   "G1.G40",
+   "M8.A12"
+  ],
+  "FBA_CMD4": [
+   "G1.AC56",
+   "M3.K3"
+  ],
+  "FBD_CMD15": [
+   "G1.AH1",
+   "M2.H10"
+  ],
+  "FBC_D11": [
+   "G1.D3",
+   "M6.B3"
+  ],
+  "FBD_DBI7": [
+   "G1.U7",
+   "M5.D13"
+  ],
+  "PS_NVVDD_BOOT_R_PH4": [
+   "C106.2",
+   "R72.2"
+  ],
+  "PS_NVVDD_S_THWN": [
+   "R129.1",
+   "R130.1",
+   "R131.1",
+   "R133.1",
+   "R134.1",
+   "R135.1",
+   "R136.1",
+   "R137.1",
+   "R741.2",
+   "R786.2",
+   "R884.1",
+   "R890.2"
+  ],
+  "PS_PEX_PHASE": [
+   "C1116.1",
+   "C153.2",
+   "L10.1",
+   "R156.2",
+   "R158.1",
+   "U14.10",
+   "U14.11",
+   "U14.16",
+   "U14.17",
+   "U14.18",
+   "U14.25"
+  ],
+  "FBC_WCK23": [
+   "G1.J16",
+   "M6.R11"
+  ],
+  "FBC_EDC4": [
+   "G1.C29",
+   "M7.T2"
+  ],
+  "PS_FBVDD_PHASE2_SNB": [
+   "C528.2",
+   "R536.1"
+  ],
+  "FBB_D11": [
+   "G1.G34",
+   "M8.B4"
+  ],
+  "PFM_CH1_SH_IN_P1": [
+   "R266.1",
+   "U21.2"
+  ],
+  "FBD_D2": [
+   "G1.AP6",
+   "M2.U2"
+  ],
+  "PEX_RSVD5_RC": [
+   "C202.2",
+   "R181.1"
+  ],
+  "FBD_D38": [
+   "G1.N3",
+   "M5.N2"
+  ],
+  "FBD_CMD11": [
+   "G1.AL4",
+   "M2.H5"
+  ],
+  "PEX_TX11*": [
+   "C1053.2",
+   "G1.BK42"
+  ],
+  "FBB_WCKB01*": [
+   "G1.J38",
+   "M8.D5"
+  ],
+  "PS_FBVDD_EN": [
+   "C507.1",
+   "R505.1",
+   "R513.1",
+   "R517.2"
+  ],
+  "STRAP5": [
+   "G1.BR4",
+   "R215.1",
+   "R216.2"
+  ],
+  "INPUT_EN_HPD_Q": [
+   "Q6.1",
+   "Q6.3"
+  ]
+ },
+ "components": {
+  "J15": {
+   "device": "PWRCONN8P_BLACK-RH-7",
+   "layer": "TOP",
+   "pins": {
+    "1": "GND",
+    "2": "GND",
+    "3": "INPUT_PEX6_8_DT1*",
+    "4": "GND",
+    "5": "INPUT_PEX6_8_DT2*",
+    "6": "12V_PEX6_8_INP",
+    "7": "12V_PEX6_8_INP",
+    "8": "12V_PEX6_8_INP"
+   }
+  },
+  "RS1": {
+   "device": "0.005ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_INN",
+    "2": "12V_PEX6_8_CH2_INN",
+    "3": "12V_PEX6_8_CH2_INP",
+    "4": "12V_PEX6_8_INP"
+   }
+  },
+  "RS501": {
+   "device": "0.005ohm",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "12V",
+    "2": "12V_CH1_INP",
+    "3": "12V_CH1_INN",
+    "4": "12V_INN"
+   }
+  },
+  "L45": {
+   "device": "1uH_CHK_S2_8_7X8_1_3",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_INN",
+    "2": "12V_PEX6_8_F1"
+   }
+  },
+  "L44": {
+   "device": "1uH_IND_NONRKO_SMD_055X052",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_INN",
+    "2": "12V_F"
+   }
+  },
+  "U518": {
+   "device": "2V_QFN040Q_P040_0050_T035X035_VIAS",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_NVVDD_OVR8_REFIN",
+    "2": "PS_NVVDD_OVR8_VREF",
+    "3": "PS_NVVDD_OP1",
+    "4": "PS_NVVDD_OVR_PWM8",
+    "5": "PS_NVVDD_OVR_PWM7",
+    "6": "PS_NVVDD_OVR_PWM6",
+    "7": "PS_NVVDD_OVR_PWM5",
+    "8": "PS_NVVDD_OVR_PWM4",
+    "9": "PS_NVVDD_OVR_PWM3",
+    "10": "PS_NVVDD_OVR_PWM2",
+    "11": "PS_NVVDD_OVR_PWM1",
+    "12": "PS_NVVDD_OP10",
+    "13": "PS_NVVDD_ISENSE8",
+    "14": "PS_NVVDD_ISENSE7",
+    "15": "PS_NVVDD_ISENSE6",
+    "16": "PS_NVVDD_ISENSE5",
+    "17": "PS_NVVDD_ISENSE4",
+    "18": "PS_NVVDD_ISENSE3",
+    "19": "PS_NVVDD_ISENSE2",
+    "20": "PS_NVVDD_ISENSE1",
+    "21": "PS_NVVDD_CSNSUM",
+    "22": "PS_NVVDD_CSPSUM",
+    "23": "PS_NVVDD_OP9",
+    "24": "PS_NVVDD_OP8",
+    "25": "PS_NVVDD_IMON",
+    "26": "PS_NVVDD_LLTH",
+    "27": "PS_NVVDD_OP7",
+    "28": "PS_NVVDD_OP6",
+    "29": "PS_NVVDD_OP5",
+    "30": "PS_NVVDD_COMP",
+    "31": "PS_NVVDD_OVR8_FB",
+    "32": "PS_NVVDD_OVR8_FBRTN",
+    "33": "PS_NVVDD_OP4",
+    "34": "PS_NVVDD_OVR8_SDA",
+    "35": "PS_NVVDD_OVR8_SCL",
+    "36": "PS_NVVDD_EN_R",
+    "37": "PS_NVVDD_PSI_R",
+    "38": "PS_NVVDD_PGOOD",
+    "39": "GPIO0_NVVDD_PWMVID_IN",
+    "40": "PS_NVVDD_OVR8_REFADJ",
+    "41": "GND"
+   }
+  },
+  "R276": {
+   "device": "49.9ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "PFM_CH1_SH_IN_P2_RCR",
+    "2": "12V_PEX6_8_CH2_INP"
+   }
+  },
+  "R261": {
+   "device": "68.1k",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_CH2_INP",
+    "2": "PFM_CH1_BS_IN2"
+   }
+  },
+  "R275": {
+   "device": "0ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "PFM_CH1_SH_IN_N2",
+    "2": "12V_PEX6_8_CH2_INN"
+   }
+  },
+  "R859": {
+   "device": "1k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_NVVDD_CSNSUM_R",
+    "2": "PS_NVVDD_CSNSUM"
+   }
+  },
+  "CN1": {
+   "device": "CON_PCI_EXPRESS",
+   "layer": "TOP",
+   "pins": {
+    "A1": "PEX_PRSNT*",
+    "A2": "12V",
+    "A3": "12V",
+    "A4": "GND",
+    "A6": "PEX_TDI_O",
+    "A7": "PEX_TDI_O",
+    "A9": "3V3",
+    "A10": "3V3",
+    "A11": "PEX_RST*",
+    "A12": "GND",
+    "A13": "PEX_REFCLK",
+    "A14": "PEX_REFCLK*",
+    "A15": "GND",
+    "A16": "PEX_TXX0",
+    "A17": "PEX_TXX0*",
+    "A18": "GND",
+    "A19": "PEX_RSVD3",
+    "A20": "GND",
+    "A21": "PEX_TXX1",
+    "A22": "PEX_TXX1*",
+    "A23": "GND",
+    "A24": "GND",
+    "A25": "PEX_TXX2",
+    "A26": "PEX_TXX2*",
+    "A27": "GND",
+    "A28": "GND",
+    "A29": "PEX_TXX3",
+    "A30": "PEX_TXX3*",
+    "A31": "GND",
+    "A32": "PEX_RSVD5",
+    "A33": "PEX_RSVD6",
+    "A34": "GND",
+    "A35": "PEX_TXX4",
+    "A36": "PEX_TXX4*",
+    "A37": "GND",
+    "A38": "GND",
+    "A39": "PEX_TXX5",
+    "A40": "PEX_TXX5*",
+    "A41": "GND",
+    "A42": "GND",
+    "A43": "PEX_TXX6",
+    "A44": "PEX_TXX6*",
+    "A45": "GND",
+    "A46": "GND",
+    "A47": "PEX_TXX7",
+    "A48": "PEX_TXX7*",
+    "A49": "GND",
+    "A50": "PEX_RSVD7",
+    "A51": "GND",
+    "A52": "PEX_TXX8",
+    "A53": "PEX_TXX8*",
+    "A54": "GND",
+    "A55": "GND",
+    "A56": "PEX_TXX9",
+    "A57": "PEX_TXX9*",
+    "A58": "GND",
+    "A59": "GND",
+    "A60": "PEX_TXX10",
+    "A61": "PEX_TXX10*",
+    "A62": "GND",
+    "A63": "GND",
+    "A64": "PEX_TXX11",
+    "A65": "PEX_TXX11*",
+    "A66": "GND",
+    "A67": "GND",
+    "A68": "PEX_TXX12",
+    "A69": "PEX_TXX12*",
+    "A70": "GND",
+    "A71": "GND",
+    "A72": "PEX_TXX13",
+    "A73": "PEX_TXX13*",
+    "A74": "GND",
+    "A75": "GND",
+    "A76": "PEX_TXX14",
+    "A77": "PEX_TXX14*",
+    "A78": "GND",
+    "A79": "GND",
+    "A80": "PEX_TXX15",
+    "A81": "PEX_TXX15*",
+    "A82": "GND",
+    "B1": "12V",
+    "B2": "12V",
+    "B3": "12V",
+    "B4": "GND",
+    "B5": "PEX_SMCLK",
+    "B6": "PEX_SMDAT",
+    "B7": "GND",
+    "B8": "3V3",
+    "B10": "3V3_AUX_CON",
+    "B11": "PEX_WAKE*",
+    "B12": "PEX_CLKREQ*",
+    "B13": "GND",
+    "B14": "PEX_RX0",
+    "B15": "PEX_RX0*",
+    "B16": "GND",
+    "B17": "PEX_PRSNT2_A",
+    "B18": "GND",
+    "B19": "PEX_RX1",
+    "B20": "PEX_RX1*",
+    "B21": "GND",
+    "B22": "GND",
+    "B23": "PEX_RX2",
+    "B24": "PEX_RX2*",
+    "B25": "GND",
+    "B26": "GND",
+    "B27": "PEX_RX3",
+    "B28": "PEX_RX3*",
+    "B29": "GND",
+    "B30": "PEX_PWRBRK",
+    "B31": "PEX_PRSNT2_B",
+    "B32": "GND",
+    "B33": "PEX_RX4",
+    "B34": "PEX_RX4*",
+    "B35": "GND",
+    "B36": "GND",
+    "B37": "PEX_RX5",
+    "B38": "PEX_RX5*",
+    "B39": "GND",
+    "B40": "GND",
+    "B41": "PEX_RX6",
+    "B42": "PEX_RX6*",
+    "B43": "GND",
+    "B44": "GND",
+    "B45": "PEX_RX7",
+    "B46": "PEX_RX7*",
+    "B47": "GND",
+    "B48": "PEX_PRSNT2_C",
+    "B49": "GND",
+    "B50": "PEX_RX8",
+    "B51": "PEX_RX8*",
+    "B52": "GND",
+    "B53": "GND",
+    "B54": "PEX_RX9",
+    "B55": "PEX_RX9*",
+    "B56": "GND",
+    "B57": "GND",
+    "B58": "PEX_RX10",
+    "B59": "PEX_RX10*",
+    "B60": "GND",
+    "B61": "GND",
+    "B62": "PEX_RX11",
+    "B63": "PEX_RX11*",
+    "B64": "GND",
+    "B65": "GND",
+    "B66": "PEX_RX12",
+    "B67": "PEX_RX12*",
+    "B68": "GND",
+    "B69": "GND",
+    "B70": "PEX_RX13",
+    "B71": "PEX_RX13*",
+    "B72": "GND",
+    "B73": "GND",
+    "B74": "PEX_RX14",
+    "B75": "PEX_RX14*",
+    "B76": "GND",
+    "B77": "GND",
+    "B78": "PEX_RX15",
+    "B79": "PEX_RX15*",
+    "B80": "GND",
+    "B81": "PEX_PRSNT*",
+    "B82": "PEX_RSVD8"
+   }
+  },
+  "TP601": {
+   "device": "LABTESTPOINT",
+   "layer": "TOP",
+   "pins": {
+    "1": "GND"
+   }
+  },
+  "C190": {
+   "device": "1uF_0603",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_INP",
+    "2": "GND"
+   }
+  },
+  "C191": {
+   "device": "0.1uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_INP",
+    "2": "GND"
+   }
+  },
+  "C192": {
+   "device": "1uF_0603",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_INP",
+    "2": "GND"
+   }
+  },
+  "R111": {
+   "device": "10k",
+   "layer": "TOP",
+   "pins": {
+    "1": "PS_NVVDD_VDD_PH5",
+    "2": "PS_NVVDD_PWM5"
+   }
+  },
+  "R281": {
+   "device": "0ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "3V3_F",
+    "2": "PFM_ADC_VCC"
+   }
+  },
+  "R857": {
+   "device": "6.19k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_NVVDD_OVR8_FB_R",
+    "2": "PS_NVVDD_OVR8_COP"
+   }
+  },
+  "R139": {
+   "device": "0ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "PS_NVVDD_PHASE2",
+    "2": "PS_NVVDD_PH2"
+   }
+  },
+  "R561": {
+   "device": "27.4k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "3V3_SENSE",
+    "2": "GND"
+   }
+  },
+  "FM1": {
+   "device": "OPT",
+   "layer": "TOP",
+   "pins": {}
+  },
+  "R661": {
+   "device": "10k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "3V3_AUX",
+    "2": "GND"
+   }
+  },
+  "C227": {
+   "device": "1uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "R624": {
+   "device": "10k",
+   "layer": "TOP",
+   "pins": {
+    "1": "PS_IPS1_VCC",
+    "2": "PS_IPS1_DRV2"
+   }
+  },
+  "C615": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "R777": {
+   "device": "2.2ohm",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "5V",
+    "2": "PS_NVVDD_OP10"
+   }
+  },
+  "R183": {
+   "device": "10k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "INPUT_PEX6_DT1_HUP*",
+    "2": "INPUT_HOT_UNPLUG_DT_R"
+   }
+  },
+  "Q528": {
+   "device": "Q_NPN_SOT23",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "DP_B_HPD_R_Q",
+    "2": "GND",
+    "3": "GPIO18_IFPE_HPD"
+   }
+  },
+  "C612": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "R752": {
+   "device": "1.8ohm",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_NVVDD_SNUB_PH4",
+    "2": "GND"
+   }
+  },
+  "R524": {
+   "device": "0ohm",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_PEXVDD_EN",
+    "2": "PS_FBVDD_BUFF"
+   }
+  },
+  "C579": {
+   "device": "1pF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PEX_RSVD8",
+    "2": "PEX_RSVD8_RC"
+   }
+  },
+  "C820": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "C268": {
+   "device": "47pF",
+   "layer": "TOP",
+   "pins": {
+    "1": "GPU_ADC_IN_P",
+    "2": "GND"
+   }
+  },
+  "C72": {
+   "device": "270uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "12V_PEX6_8_F1",
+    "2": "GND"
+   }
+  },
+  "C711": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "C848": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "R201": {
+   "device": "33ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "ROM_CS*",
+    "2": "ROM_CS_R*"
+   }
+  },
+  "Q1": {
+   "device": "Q_NPN",
+   "layer": "TOP",
+   "pins": {
+    "1": "GND",
+    "2": "DP1_MODE*",
+    "3": "DP1_MODE*",
+    "4": "GND",
+    "5": "DP1_MODE_R",
+    "6": "DP1_MODE"
+   }
+  },
+  "C162": {
+   "device": "0.1uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "PS_NVVDD_EN",
+    "2": "GND"
+   }
+  },
+  "C679": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "R60": {
+   "device": "10k",
+   "layer": "TOP",
+   "pins": {
+    "1": "PS_NVVDD_VDD_PH8",
+    "2": "PS_NVVDD_PH8_ZCD*"
+   }
+  },
+  "R810": {
+   "device": "6.19k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "PS_NVVDD_OVR8_REFADJ_R",
+    "2": "PS_NVVDD_OVR8_REFADJ"
+   }
+  },
+  "C1156": {
+   "device": "0.1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "GND",
+    "2": "PS_NVVDD_EN_R"
+   }
+  },
+  "C827": {
+   "device": "47uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "NVVDD",
+    "2": "GND"
+   }
+  },
+  "M5": {
+   "device": "U_MEM_SG_GDDR6#6",
+   "layer": "TOP",
+   "pins": {
+    "A1": "FBVDDQ",
+    "A2": "GND",
+    "A3": "FBD_D45",
+    "A4": "GND",
+    "A5": "1V8",
+    "A10": "1V8",
+    "A11": "GND",
+    "A12": "FBD_D58",
+    "A13": "GND",
+    "A14": "FBVDDQ",
+    "B1": "GND",
+    "B2": "FBD_D42",
+    "B3": "FBD_D44",
+    "B4": "FBD_D40",
+    "B5": "FBVDDQ",
+    "B10": "FBVDDQ",
+    "B11": "FBD_D62",
+    "B12": "FBD_D57",
+    "B13": "FBD_D60",
+    "B14": "GND",
+    "C1": "FBVDDQ",
+    "C2": "FBD_EDC5",
+    "C3": "GND",
+    "C4": "FBVDDQ",
+    "C5": "GND",
+    "C10": "GND",
+    "C11": "FBVDDQ",
+    "C12": "GND",
+    "C13": "FBD_EDC7",
+    "C14": "FBVDDQ",
+    "D1": "GND",
+    "D2": "FBD_DBI5",
+    "D3": "GND",
+    "D4": "FBD_WCKB45",
+    "D5": "FBD_WCKB45*",
+    "D10": "FBD_WCKB67*",
+    "D11": "FBD_WCKB67",
+    "D12": "GND",
+    "D13": "FBD_DBI7",
+    "D14": "GND",
+    "E1": "FBVDDQ",
+    "E2": "FBD_D43",
+    "E3": "FBD_D41",
+    "E4": "GND",
+    "E5": "FBVDDQ",
+    "E10": "FBVDDQ",
+    "E11": "GND",
+    "E12": "FBD_D61",
+    "E13": "FBD_D63",
+    "E14": "FBVDDQ",
+    "F1": "GND",
+    "F2": "FBD_D46",
+    "F3": "GND",
+    "F4": "FBVDDQ",
+    "F11": "FBVDDQ",
+    "F12": "GND",
+    "F13": "FBD_D56",
+    "F14": "GND",
+    "G1": "GND",
+    "G2": "FBD_D47",
+    "G3": "GND",
+    "G4": "FBD_CMD35",
+    "G10": "FBD_CMD44",
+    "G11": "FBD_CMD45",
+    "G12": "GND",
+    "G13": "FBD_D59",
+    "G14": "GND",
+    "H1": "FBVDDQ",
+    "H2": "FBVDDQ",
+    "H3": "FBD_CMD33",
+    "H4": "GND",
+    "H5": "FBD_CMD36",
+    "H10": "FBD_CMD43",
+    "H11": "GND",
+    "H12": "FBD_CMD46",
+    "H13": "FBVDDQ",
+    "H14": "FBVDDQ",
+    "J1": "FBD_CMD31",
+    "J2": "FBVDDQ",
+    "J3": "FBD_CMD32",
+    "J4": "FBD_CMD34",
+    "J5": "FBD_CMD37",
+    "J10": "FBD_CLK1",
+    "J11": "FBD_CMD47",
+    "J12": "FBD_CMD48",
+    "J13": "FBVDDQ",
+    "J14": "FBD_ZQ_2_A",
+    "K1": "FBD_VREFC_HI",
+    "K2": "FBVDDQ",
+    "K3": "FBD_CMD30",
+    "K4": "FBD_CMD28",
+    "K5": "FBD_CMD38",
+    "K10": "FBD_CLK1*",
+    "K11": "FBD_CMD51",
+    "K12": "FBD_CMD49",
+    "K13": "FBVDDQ",
+    "K14": "FBD_ZQ_2_B",
+    "L1": "FBVDDQ",
+    "L2": "FBVDDQ",
+    "L3": "FBD_CMD29",
+    "L4": "GND",
+    "L5": "FBD_CMD39",
+    "L10": "FBD_CMD42",
+    "L11": "GND",
+    "L12": "FBD_CMD50",
+    "L13": "FBVDDQ",
+    "L14": "FBVDDQ",
+    "M1": "GND",
+    "M2": "FBD_D37",
+    "M3": "GND",
+    "M4": "FBD_CMD40",
+    "M10": "FBD_CMD41",
+    "M11": "FBD_CMD52",
+    "M12": "GND",
+    "M13": "FBD_D54",
+    "M14": "GND",
+    "N1": "GND",
+    "N2": "FBD_D38",
+    "N3": "GND",
+    "N4": "FBVDDQ",
+    "N11": "FBVDDQ",
+    "N12": "GND",
+    "N13": "FBD_D53",
+    "N14": "GND",
+    "P1": "FBVDDQ",
+    "P2": "FBD_D35",
+    "P3": "FBD_D34",
+    "P4": "GND",
+    "P5": "FBVDDQ",
+    "P10": "FBVDDQ",
+    "P11": "GND",
+    "P12": "FBD_D52",
+    "P13": "FBD_D51",
+    "P14": "FBVDDQ",
+    "R1": "GND",
+    "R2": "FBD_DBI4",
+    "R3": "GND",
+    "R4": "FBD_WCK45",
+    "R5": "FBD_WCK45*",
+    "R10": "FBD_WCK67*",
+    "R11": "FBD_WCK67",
+    "R12": "GND",
+    "R13": "FBD_DBI6",
+    "R14": "GND",
+    "T1": "FBVDDQ",
+    "T2": "FBD_EDC4",
+    "T3": "GND",
+    "T4": "FBVDDQ",
+    "T5": "GND",
+    "T10": "GND",
+    "T11": "FBVDDQ",
+    "T12": "GND",
+    "T13": "FBD_EDC6",
+    "T14": "FBVDDQ",
+    "U1": "GND",
+    "U2": "FBD_D39",
+    "U3": "FBD_D33",
+    "U4": "FBD_D32",
+    "U5": "FBVDDQ",
+    "U10": "FBVDDQ",
+    "U11": "FBD_D55",
+    "U12": "FBD_D50",
+    "U13": "FBD_D49",
+    "U14": "GND",
+    "V1": "FBVDDQ",
+    "V2": "GND",
+    "V3": "FBD_D36",
+    "V4": "GND",
+    "V5": "1V8",
+    "V10": "1V8",
+    "V11": "GND",
+    "V12": "FBD_D48",
+    "V13": "GND",
+    "V14": "FBVDDQ"
+   }
+  },
+  "R145": {
+   "device": "0ohm",
+   "layer": "TOP",
+   "pins": {
+    "1": "NVVDD",
+    "2": "PS_NVVDD_CSN3"
+   }
+  },
+  "C290": {
+   "device": "1uF_0603",
+   "layer": "TOP",
+   "pins": {
+    "1": "FBVDD_PH2_VIN",
+    "2": "GND"
+   }
+  },
+  "R860": {
+   "device": "10k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "DPC_MODE_R",
+    "2": "DPC_MODE_C"
+   }
+  },
+  "R871": {
+   "device": "100k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "I2CW_SCL_R_Q",
+    "2": "GND"
+   }
+  },
+  "R516": {
+   "device": "10k",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "1V8",
+    "2": "PS_FBVDDQ_PSI"
+   }
+  },
+  "C545": {
+   "device": "10uF_0603",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  },
+  "C194": {
+   "device": "10uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "NVVDD",
+    "2": "GND"
+   }
+  },
+  "C251": {
+   "device": "1uF",
+   "layer": "TOP",
+   "pins": {
+    "1": "1V8",
+    "2": "GND"
+   }
+  },
+  "C731": {
+   "device": "1uF",
+   "layer": "BOTTOM",
+   "pins": {
+    "1": "FBVDDQ",
+    "2": "GND"
+   }
+  }
+ },
+ "phases_from_file": [
+  {
+   "inductor": "L13",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE8",
+   "power_stage_ic": "U7",
+   "phase_testpoints": [
+    "TP54"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH8",
+   "vdd_testpoints": [
+    "TP47"
+   ],
+   "ic_pin8_net(VIN)": "12V_PEX6_8_F1"
+  },
+  {
+   "inductor": "L14",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE6",
+   "power_stage_ic": "U8",
+   "phase_testpoints": [
+    "TP55"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH6",
+   "vdd_testpoints": [
+    "TP50"
+   ],
+   "ic_pin8_net(VIN)": "12V_PEX6_8_F1"
+  },
+  {
+   "inductor": "L16",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE2",
+   "power_stage_ic": "U9",
+   "phase_testpoints": [
+    "TP19"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH2",
+   "vdd_testpoints": [
+    "TP12"
+   ],
+   "ic_pin8_net(VIN)": "12V_PEX6_8_F1"
+  },
+  {
+   "inductor": "L18",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE4",
+   "power_stage_ic": "U10",
+   "phase_testpoints": [
+    "TP41"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH4",
+   "vdd_testpoints": [
+    "TP38"
+   ],
+   "ic_pin8_net(VIN)": "12V_PEX6_8_F1"
+  },
+  {
+   "inductor": "L21",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE1",
+   "power_stage_ic": "U11",
+   "phase_testpoints": [
+    "TP20"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH1",
+   "vdd_testpoints": [
+    "TP15"
+   ],
+   "ic_pin8_net(VIN)": "12V_PEX6_8_F1"
+  },
+  {
+   "inductor": "L22",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE3",
+   "power_stage_ic": "U12",
+   "phase_testpoints": [
+    "TP33"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH3",
+   "vdd_testpoints": [
+    "TP24"
+   ],
+   "ic_pin8_net(VIN)": "12V_F"
+  },
+  {
+   "inductor": "L24",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE5",
+   "power_stage_ic": "U13",
+   "phase_testpoints": [
+    "TP34"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH5",
+   "vdd_testpoints": [
+    "TP30"
+   ],
+   "ic_pin8_net(VIN)": "12V_F"
+  },
+  {
+   "inductor": "L26",
+   "inductor_device": "0.22uH",
+   "phase_net": "PS_NVVDD_PHASE7",
+   "power_stage_ic": "U6",
+   "phase_testpoints": [
+    "TP62"
+   ],
+   "ic_pin3_net": "PS_NVVDD_VDD_PH7",
+   "vdd_testpoints": [
+    "TP59"
+   ],
+   "ic_pin8_net(VIN)": "12V_F"
+  }
+ ],
+ "u518_pinmap": {
+  "1": "PS_NVVDD_OVR8_REFIN",
+  "2": "PS_NVVDD_OVR8_VREF",
+  "3": "PS_NVVDD_OP1",
+  "4": "PS_NVVDD_OVR_PWM8",
+  "5": "PS_NVVDD_OVR_PWM7",
+  "6": "PS_NVVDD_OVR_PWM6",
+  "7": "PS_NVVDD_OVR_PWM5",
+  "8": "PS_NVVDD_OVR_PWM4",
+  "9": "PS_NVVDD_OVR_PWM3",
+  "10": "PS_NVVDD_OVR_PWM2",
+  "11": "PS_NVVDD_OVR_PWM1",
+  "12": "PS_NVVDD_OP10",
+  "13": "PS_NVVDD_ISENSE8",
+  "14": "PS_NVVDD_ISENSE7",
+  "15": "PS_NVVDD_ISENSE6",
+  "16": "PS_NVVDD_ISENSE5",
+  "17": "PS_NVVDD_ISENSE4",
+  "18": "PS_NVVDD_ISENSE3",
+  "19": "PS_NVVDD_ISENSE2",
+  "20": "PS_NVVDD_ISENSE1",
+  "21": "PS_NVVDD_CSNSUM",
+  "22": "PS_NVVDD_CSPSUM",
+  "23": "PS_NVVDD_OP9",
+  "24": "PS_NVVDD_OP8",
+  "25": "PS_NVVDD_IMON",
+  "26": "PS_NVVDD_LLTH",
+  "27": "PS_NVVDD_OP7",
+  "28": "PS_NVVDD_OP6",
+  "29": "PS_NVVDD_OP5",
+  "30": "PS_NVVDD_COMP",
+  "31": "PS_NVVDD_OVR8_FB",
+  "32": "PS_NVVDD_OVR8_FBRTN",
+  "33": "PS_NVVDD_OP4",
+  "34": "PS_NVVDD_OVR8_SDA",
+  "35": "PS_NVVDD_OVR8_SCL",
+  "36": "PS_NVVDD_EN_R",
+  "37": "PS_NVVDD_PSI_R",
+  "38": "PS_NVVDD_PGOOD",
+  "39": "GPIO0_NVVDD_PWMVID_IN",
+  "40": "PS_NVVDD_OVR8_REFADJ",
+  "41": "GND"
+ },
+ "inductor_devices": {
+  "L13": "0.22uH",
+  "L14": "0.22uH",
+  "L16": "0.22uH",
+  "L18": "0.22uH",
+  "L21": "0.22uH",
+  "L22": "0.22uH",
+  "L24": "0.22uH",
+  "L26": "0.22uH"
+ }
+}
