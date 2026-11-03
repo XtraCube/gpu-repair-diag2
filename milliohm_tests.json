@@ -2,10 +2,10 @@
  {
   "arrangement": "no probes touched",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: nothing - this row exists to stop actuation",
-  "cannot_establish": "cannot establish: anything about the card",
+  "can_establish": "can establish: nothing about the card - this row exists to stop actuation; it states the envelope (lowest test current, prefer 100 mA or less, never above 1 A; compliance/open-circuit voltage 0.5 V or less on NVVDD and on the PS_NVVDD_PHASEn switch nodes) that the selected settings must be inside before any row runs",
+  "cannot_establish": "cannot establish: anything about the card, and nothing about the instrument (model, test current and compliance voltage stay UNKNOWN until recorded)",
   "comparability": "n/a",
-  "expected": "K0 GATE (blocks every measurement row). Do not run any measurement on populated GPU circuitry until the instrument's test current and test/compliance voltage have been recorded and checked for suitability against the segment being measured. Until then every row below is a plan row, not an authorized measurement: probe placement, expected behaviour and safety may be read; the actuation is blocked. Instrument specification status: UNKNOWN. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K0 GATE (blocks every measurement row). Do not run any measurement on populated GPU circuitry until the instrument's test current and test/compliance voltage have been recorded and checked for suitability against the segment being measured. Until then every row below is a plan row, not an authorized measurement: probe placement, expected behaviour and safety may be read; the actuation is blocked. Instrument specification status: UNKNOWN. K0b ACTUATION ENVELOPE (engineering judgement, stated by this plan, NOT an instrument specification and NOT a claim about the borrowed instrument): use the LOWEST test current the instrument can be set to; prefer a test current of 100 mA or less; never accept a test current above 1 A on any row of this pass. For any row whose probe point sits on the NVVDD rail or on a PS_NVVDD_PHASEn switch node (the eight M3 rows and anything sharing those nets), require the compliance / open-circuit (test) voltage actually in use to be 0.5 V or less, and prefer a dry-circuit (no force) mode where the instrument offers one, because a switching node is exactly where a supply-side force would act. If the borrowed instrument cannot be set inside that envelope: record what it CAN be set to, and do not run M3 at all - leave those eight rows gated and write 'do not run M3' beside the limit that could not be met. These numbers bound the settings that may be selected; they are not expected readings, not a pass/fail criterion, and not a statement about this instrument, whose test current and compliance voltage stay UNKNOWN until read off the instrument or its manual. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
   "group": "M0",
   "hypotheses": "the gate is procedural, not a hypothesis",
   "id": "M0-GATE-01",
@@ -25,6 +25,13 @@
   "isolation_procedure_named_not_performed": "Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Named here: bypass only this segment between two known-good points on the same nets, with the card still unpowered and a fixture - NOT performed in this pass",
   "kind": "gate",
   "model_facts_from_file": {
+   "envelope_engineering_judgement": [
+    "lowest test current preferred at 100 mA or less",
+    "never above 1 A",
+    "compliance / open-circuit voltage 0.5 V or less on NVVDD and PS_NVVDD_PHASEn",
+    "dry-circuit mode preferred where available"
+   ],
+   "envelope_status": "UNKNOWN",
    "instrument_fields_unknown": [
     "UNKNOWN",
     "UNKNOWN",
@@ -49,10 +56,10 @@
  {
   "arrangement": "no probes touched",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: the instrument's suitability envelope only",
-  "cannot_establish": "cannot establish: any card property",
+  "can_establish": "can establish: only the instrument's suitability envelope, and whether the settings it can be set to sit inside the envelope this plan states",
+  "cannot_establish": "cannot establish: any card property, and it turns no limit of this instrument into a fact (every specification of this instrument stays UNKNOWN until a photo or a manual line is quoted)",
   "comparability": "n/a",
-  "expected": "K1 INSTRUMENT (record before measuring). Fill these fields from the instrument or its manual, never from memory: manufacturer, exact model, four-terminal (true Kelvin) support, measurement range, resolution, accuracy specification, available test currents, maximum test current, compliance / maximum test voltage, current-reversal or thermoelectric EMF compensation, probe and Kelvin-clip arrangements (jaw opening, wire size, spacing). Each field is VERIFIED only when a photo/manual line is quoted; otherwise it stays UNKNOWN. The candidate-instrument table in diag2/instrument_shortlist.md is background with sources; it is not this instrument. Model identity status: UNKNOWN. Fields filled so far: none. Every field is UNKNOWN.",
+  "expected": "K1 INSTRUMENT (record before measuring). Fill these fields from the instrument or its manual, never from memory: manufacturer, exact model, four-terminal (true Kelvin) support, measurement range, resolution, accuracy specification, available test currents, maximum test current, compliance / maximum test voltage, current-reversal or thermoelectric EMF compensation, probe and Kelvin-clip arrangements (jaw opening, wire size, spacing). Each field is VERIFIED only when a photo/manual line is quoted; otherwise it stays UNKNOWN. The candidate-instrument table in diag2/instrument_shortlist.md is background with sources; it is not this instrument. Model identity status: UNKNOWN. Fields filled so far: none. Every field is UNKNOWN. Record, in addition to those fields, the settings that will actually be used: the lowest selectable test current, the test current selected for this row, the compliance / open-circuit (test) voltage in use, and whether a dry-circuit (no-force) mode exists. K0b ACTUATION ENVELOPE (engineering judgement, stated by this plan, NOT an instrument specification and NOT a claim about the borrowed instrument): use the LOWEST test current the instrument can be set to; prefer a test current of 100 mA or less; never accept a test current above 1 A on any row of this pass. For any row whose probe point sits on the NVVDD rail or on a PS_NVVDD_PHASEn switch node (the eight M3 rows and anything sharing those nets), require the compliance / open-circuit (test) voltage actually in use to be 0.5 V or less, and prefer a dry-circuit (no force) mode where the instrument offers one, because a switching node is exactly where a supply-side force would act. If the borrowed instrument cannot be set inside that envelope: record what it CAN be set to, and do not run M3 at all - leave those eight rows gated and write 'do not run M3' beside the limit that could not be met. These numbers bound the settings that may be selected; they are not expected readings, not a pass/fail criterion, and not a statement about this instrument, whose test current and compliance voltage stay UNKNOWN until read off the instrument or its manual.",
   "group": "M0",
   "hypotheses": "n/a",
   "id": "M0-INSTRUMENT-01",
@@ -72,7 +79,18 @@
   "isolation_procedure_named_not_performed": "Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Named here: bypass only this segment between two known-good points on the same nets, with the card still unpowered and a fixture - NOT performed in this pass",
   "kind": "instrument",
   "model_facts_from_file": {
+   "envelope_engineering_judgement": [
+    "prefer 100 mA or less",
+    "never above 1 A",
+    "0.5 V or less on NVVDD and PS_NVVDD_PHASEn"
+   ],
    "fields": "manufacturer, exact model, four-terminal (true Kelvin) support, measurement range, resolution, accuracy specification, available test currents, maximum test current, compliance / maximum test voltage, current-reversal or thermoelectric EMF compensation, probe and Kelvin-clip arrangements (jaw opening, wire size, spacing)",
+   "settings_to_record": [
+    "lowest selectable test current",
+    "test current selected for this row",
+    "compliance / open-circuit (test) voltage in use",
+    "dry-circuit (no-force) mode available?"
+   ],
    "status": "UNKNOWN"
   },
   "next_if_suspicious": "",
@@ -85,10 +103,49 @@
  {
   "arrangement": "no probes touched",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: whether the arrangement is safe and able to respond at all",
-  "cannot_establish": "cannot establish: any joint or part condition",
+  "can_establish": "can establish: that the settings actually selected are inside (or outside) the envelope this plan states, which is the only thing that decides whether the M3 rows may be run at all",
+  "cannot_establish": "cannot establish: anything about the card; and it is not a specification of the instrument, whose test current and compliance voltage stay UNKNOWN until recorded from the instrument or its manual",
   "comparability": "n/a",
-  "expected": "K8 BRIDGE / FORCE-SENSE ON A COLD CARD (limits what the arrangement can do). A force-current plus sense-probe arrangement answers 'is the internal path there without disturbing flow' - that is a Kelvin bridge test. Whether it works with this instrument depends on its test current and the sense pads' behaviour: instrument test current UNKNOWN (no test current recorded). If the sense pair does not respond, the row is inconclusive - that is a property of the arrangement on a cold joint, not a finding about the joint. Record the response, do not infer a defect from its absence. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K0b ACTUATION ENVELOPE (engineering judgement, stated by this plan, NOT an instrument specification and NOT a claim about the borrowed instrument): use the LOWEST test current the instrument can be set to; prefer a test current of 100 mA or less; never accept a test current above 1 A on any row of this pass. For any row whose probe point sits on the NVVDD rail or on a PS_NVVDD_PHASEn switch node (the eight M3 rows and anything sharing those nets), require the compliance / open-circuit (test) voltage actually in use to be 0.5 V or less, and prefer a dry-circuit (no force) mode where the instrument offers one, because a switching node is exactly where a supply-side force would act. If the borrowed instrument cannot be set inside that envelope: record what it CAN be set to, and do not run M3 at all - leave those eight rows gated and write 'do not run M3' beside the limit that could not be met. These numbers bound the settings that may be selected; they are not expected readings, not a pass/fail criterion, and not a statement about this instrument, whose test current and compliance voltage stay UNKNOWN until read off the instrument or its manual. K0 GATE (blocks every measurement row). Do not run any measurement on populated GPU circuitry until the instrument's test current and test/compliance voltage have been recorded and checked for suitability against the segment being measured. Until then every row below is a plan row, not an authorized measurement: probe placement, expected behaviour and safety may be read; the actuation is blocked. Instrument specification status: UNKNOWN. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "group": "M0",
+  "hypotheses": "n/a: a procedural gate, not a hypothesis",
+  "id": "M0-GATE-02",
+  "instrument": {
+   "accuracy": "UNKNOWN",
+   "compliance_voltage": "UNKNOWN",
+   "current_reversal_or_emf_compensation": "UNKNOWN",
+   "four_terminal_kelvin": "UNKNOWN",
+   "max_test_current": "UNKNOWN",
+   "model": "UNKNOWN",
+   "probe_or_kelvin_clip_arrangement": "UNKNOWN",
+   "range": "UNKNOWN",
+   "resolution": "UNKNOWN",
+   "test_current": "UNKNOWN",
+   "test_temperature_C": "UNKNOWN"
+  },
+  "isolation_procedure_named_not_performed": "no isolation step performed here; the isolation a numeric phase row would need is named on the M3 rows and is NOT performed in this pass",
+  "kind": "gate",
+  "model_facts_from_file": {
+   "compliance_voltage_in_use": "UNKNOWN",
+   "dry_circuit_mode_available": "UNKNOWN",
+   "lowest_test_current": "UNKNOWN",
+   "m3_go_or_do_not_run": "UNKNOWN",
+   "test_current_selected": "UNKNOWN"
+  },
+  "next_if_suspicious": "if the envelope cannot be met: leave the eight M3 rows gated and write 'do not run M3' on the worksheet, with the limit that could not be met named",
+  "polarity": "n/a",
+  "probes": [],
+  "purpose": "safe-to-actuate decision for the eight switch-node rows (M3) and the shared-rail rows",
+  "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
+  "risk": "gate row: no probes touched, nothing actuated; the card stays out of the PC, unplugged, unpowered, flat and fully supported"
+ },
+ {
+  "arrangement": "no probes touched",
+  "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
+  "can_establish": "can establish: whether the selected arrangement is inside the envelope this plan states, and therefore whether M3 may be run at all (if not: 'do not run M3')",
+  "cannot_establish": "cannot establish: any joint or part condition, and nothing about this instrument's own limits",
+  "comparability": "n/a",
+  "expected": "K8 BRIDGE / FORCE-SENSE ON A COLD CARD (limits what the arrangement can do). A force-current plus sense-probe arrangement answers 'is the internal path there without disturbing flow' - that is a Kelvin bridge test. Whether it works with this instrument depends on its test current and the sense pads' behaviour: instrument test current UNKNOWN (no test current recorded). If the sense pair does not respond, the row is inconclusive - that is a property of the arrangement on a cold joint, not a finding about the joint. Record the response, do not infer a defect from its absence. K0b ACTUATION ENVELOPE (engineering judgement, stated by this plan, NOT an instrument specification and NOT a claim about the borrowed instrument): use the LOWEST test current the instrument can be set to; prefer a test current of 100 mA or less; never accept a test current above 1 A on any row of this pass. For any row whose probe point sits on the NVVDD rail or on a PS_NVVDD_PHASEn switch node (the eight M3 rows and anything sharing those nets), require the compliance / open-circuit (test) voltage actually in use to be 0.5 V or less, and prefer a dry-circuit (no force) mode where the instrument offers one, because a switching node is exactly where a supply-side force would act. If the borrowed instrument cannot be set inside that envelope: record what it CAN be set to, and do not run M3 at all - leave those eight rows gated and write 'do not run M3' beside the limit that could not be met. These numbers bound the settings that may be selected; they are not expected readings, not a pass/fail criterion, and not a statement about this instrument, whose test current and compliance voltage stay UNKNOWN until read off the instrument or its manual. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
   "group": "M0",
   "hypotheses": "n/a",
   "id": "M0-SUITABILITY-01",
@@ -109,6 +166,13 @@
   "kind": "gate",
   "model_facts_from_file": {
    "compliance_voltage": "UNKNOWN",
+   "dry_circuit_mode_available": "UNKNOWN",
+   "envelope_engineering_judgement": [
+    "prefer 100 mA or less",
+    "never above 1 A",
+    "0.5 V or less on NVVDD and PS_NVVDD_PHASEn",
+    "if not available: do not run M3"
+   ],
    "test_current": "UNKNOWN"
   },
   "next_if_suspicious": "",
@@ -119,7 +183,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card; pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: that the large-pad pair carries the flow under the instrument's force, and (with the sense probes on a small-pad pair) whether the sense pair reports a bridge - i.e. whether the internal path is present without disturbing the flow. cannot establish: an isolated ohm value of the part; the part's identity; which sense pad pairs with which current pad, unless a pairing-check row shows it. bridge response (sense pair reacts) or no response",
   "cannot_establish": "an isolated ohm value of the shunt; which sense pad pairs with which current pad (a pairing row is needed)",
@@ -218,7 +282,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card; pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: that the large-pad pair carries the flow under the instrument's force, and (with the sense probes on a small-pad pair) whether the sense pair reports a bridge - i.e. whether the internal path is present without disturbing the flow. cannot establish: an isolated ohm value of the part; the part's identity; which sense pad pairs with which current pad, unless a pairing-check row shows it. bridge response (sense pair reacts) or no response",
   "cannot_establish": "an isolated ohm value of the shunt; which sense pad pairs with which current pad (a pairing row is needed)",
@@ -317,7 +381,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire (Kelvin clips on the two large pads) pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire (Kelvin clips on the two large pads); pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "that a reading is the isolated DCR of the shunt; the shunt's DCR is kept UNKNOWN in the part model",
@@ -553,7 +617,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card; pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: that the large-pad pair carries the flow under the instrument's force, and (with the sense probes on a small-pad pair) whether the sense pair reports a bridge - i.e. whether the internal path is present without disturbing the flow. cannot establish: an isolated ohm value of the part; the part's identity; which sense pad pairs with which current pad, unless a pairing-check row shows it. bridge response (sense pair reacts) or no response",
   "cannot_establish": "an isolated ohm value of the shunt; which sense pad pairs with which current pad (a pairing row is needed)",
@@ -652,7 +716,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-terminal force-current + voltage-sense (Kelvin bridge arrangement); the manufacturer's recommended Kelvin arrangement is used only after the terminal roles above are confirmed physically on the card; pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: that the large-pad pair carries the flow under the instrument's force, and (with the sense probes on a small-pad pair) whether the sense pair reports a bridge - i.e. whether the internal path is present without disturbing the flow. cannot establish: an isolated ohm value of the part; the part's identity; which sense pad pairs with which current pad, unless a pairing-check row shows it. bridge response (sense pair reacts) or no response",
   "cannot_establish": "an isolated ohm value of the shunt; which sense pad pairs with which current pad (a pairing row is needed)",
@@ -751,7 +815,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire (Kelvin clips on the two large pads) pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire (Kelvin clips on the two large pads); pad-centre span 6.7 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "that a reading is the isolated DCR of the shunt; the shunt's DCR is kept UNKNOWN in the part model",
@@ -1064,7 +1128,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire (Kelvin clips), identical placement for both inductors of the pair pad-centre span 6.8 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire (Kelvin clips), identical placement for both inductors of the pair; pad-centre span 6.8 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself. and a repeatability figure",
   "cannot_establish": "isolated DCR (there are alternate paths through the channel and through semiconductor circuitry the model cannot see)",
@@ -1131,7 +1195,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire (Kelvin clips), identical placement for both inductors of the pair pad-centre span 4.59 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire (Kelvin clips), identical placement for both inductors of the pair; pad-centre span 4.59 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself. and a repeatability figure",
   "cannot_establish": "isolated DCR (there are alternate paths through the channel and through semiconductor circuitry the model cannot see)",
@@ -1266,12 +1330,12 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1283,7 +1347,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L21 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L21 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L21.1 sits on PS_NVVDD_PHASE1 and L21.2 sits on NVVDD. PS_NVVDD_PHASE1 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L21 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE1 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE1 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE1 at two points that do not share NVVDD (that net carries its own lab test point pad, TP20.1, VERIFIED on PS_NVVDD_PHASE1 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L21-4W-DCR",
@@ -1300,7 +1364,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP20.1, is VERIFIED on PS_NVVDD_PHASE1 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1316,14 +1380,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L21"
+   ],
+   "phase_net": "PS_NVVDD_PHASE1",
+   "phase_net_components": [
+    "C1118",
+    "L21",
+    "R154",
+    "TP20",
+    "U11"
+   ],
+   "phase_net_members": [
+    "C1118.1",
+    "L21.1",
+    "R154.1",
+    "TP20.1",
+    "U11.16",
+    "U11.17",
+    "U11.18",
+    "U11.19",
+    "U11.20",
+    "U11.21",
+    "U11.22",
+    "U11.23",
+    "U11.24",
+    "U11.25",
+    "U11.26"
+   ],
+   "phase_net_other_components": [
+    "C1118",
+    "R154",
+    "TP20",
+    "U11"
+   ],
+   "phase_side_test_point": [
+    "TP20.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE1 shares a component with NVVDD only through L21"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L21 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1338,17 +1462,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L21, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L21, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1360,7 +1484,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L16 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L16 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L16.1 sits on PS_NVVDD_PHASE2 and L16.2 sits on NVVDD. PS_NVVDD_PHASE2 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L16 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE2 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE2 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE2 at two points that do not share NVVDD (that net carries its own lab test point pad, TP19.1, VERIFIED on PS_NVVDD_PHASE2 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L16-4W-DCR",
@@ -1377,7 +1501,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP19.1, is VERIFIED on PS_NVVDD_PHASE2 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1393,14 +1517,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L16"
+   ],
+   "phase_net": "PS_NVVDD_PHASE2",
+   "phase_net_components": [
+    "C1119",
+    "L16",
+    "R139",
+    "TP19",
+    "U9"
+   ],
+   "phase_net_members": [
+    "C1119.1",
+    "L16.1",
+    "R139.1",
+    "TP19.1",
+    "U9.16",
+    "U9.17",
+    "U9.18",
+    "U9.19",
+    "U9.20",
+    "U9.21",
+    "U9.22",
+    "U9.23",
+    "U9.24",
+    "U9.25",
+    "U9.26"
+   ],
+   "phase_net_other_components": [
+    "C1119",
+    "R139",
+    "TP19",
+    "U9"
+   ],
+   "phase_side_test_point": [
+    "TP19.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE2 shares a component with NVVDD only through L16"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L16 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1415,17 +1599,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L16, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L16, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1437,7 +1621,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L22 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L22 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L22.1 sits on PS_NVVDD_PHASE3 and L22.2 sits on NVVDD. PS_NVVDD_PHASE3 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L22 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE3 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE3 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE3 at two points that do not share NVVDD (that net carries its own lab test point pad, TP33.1, VERIFIED on PS_NVVDD_PHASE3 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L22-4W-DCR",
@@ -1454,7 +1638,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP33.1, is VERIFIED on PS_NVVDD_PHASE3 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1470,14 +1654,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L22"
+   ],
+   "phase_net": "PS_NVVDD_PHASE3",
+   "phase_net_components": [
+    "C1120",
+    "L22",
+    "R144",
+    "TP33",
+    "U12"
+   ],
+   "phase_net_members": [
+    "C1120.1",
+    "L22.1",
+    "R144.1",
+    "TP33.1",
+    "U12.16",
+    "U12.17",
+    "U12.18",
+    "U12.19",
+    "U12.20",
+    "U12.21",
+    "U12.22",
+    "U12.23",
+    "U12.24",
+    "U12.25",
+    "U12.26"
+   ],
+   "phase_net_other_components": [
+    "C1120",
+    "R144",
+    "TP33",
+    "U12"
+   ],
+   "phase_side_test_point": [
+    "TP33.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE3 shares a component with NVVDD only through L22"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L22 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1492,17 +1736,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L22, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L22, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1514,7 +1758,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L18 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L18 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L18.1 sits on PS_NVVDD_PHASE4 and L18.2 sits on NVVDD. PS_NVVDD_PHASE4 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L18 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE4 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE4 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE4 at two points that do not share NVVDD (that net carries its own lab test point pad, TP41.1, VERIFIED on PS_NVVDD_PHASE4 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L18-4W-DCR",
@@ -1531,7 +1775,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP41.1, is VERIFIED on PS_NVVDD_PHASE4 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1547,14 +1791,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L18"
+   ],
+   "phase_net": "PS_NVVDD_PHASE4",
+   "phase_net_components": [
+    "C1121",
+    "L18",
+    "R149",
+    "TP41",
+    "U10"
+   ],
+   "phase_net_members": [
+    "C1121.1",
+    "L18.1",
+    "R149.1",
+    "TP41.1",
+    "U10.16",
+    "U10.17",
+    "U10.18",
+    "U10.19",
+    "U10.20",
+    "U10.21",
+    "U10.22",
+    "U10.23",
+    "U10.24",
+    "U10.25",
+    "U10.26"
+   ],
+   "phase_net_other_components": [
+    "C1121",
+    "R149",
+    "TP41",
+    "U10"
+   ],
+   "phase_side_test_point": [
+    "TP41.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE4 shares a component with NVVDD only through L18"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L18 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1569,17 +1873,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L18, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L18, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1591,7 +1895,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L24 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L24 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L24.1 sits on PS_NVVDD_PHASE5 and L24.2 sits on NVVDD. PS_NVVDD_PHASE5 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L24 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE5 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE5 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE5 at two points that do not share NVVDD (that net carries its own lab test point pad, TP34.1, VERIFIED on PS_NVVDD_PHASE5 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L24-4W-DCR",
@@ -1608,7 +1912,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP34.1, is VERIFIED on PS_NVVDD_PHASE5 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1624,14 +1928,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L24"
+   ],
+   "phase_net": "PS_NVVDD_PHASE5",
+   "phase_net_components": [
+    "C1124",
+    "L24",
+    "R146",
+    "TP34",
+    "U13"
+   ],
+   "phase_net_members": [
+    "C1124.1",
+    "L24.1",
+    "R146.1",
+    "TP34.1",
+    "U13.16",
+    "U13.17",
+    "U13.18",
+    "U13.19",
+    "U13.20",
+    "U13.21",
+    "U13.22",
+    "U13.23",
+    "U13.24",
+    "U13.25",
+    "U13.26"
+   ],
+   "phase_net_other_components": [
+    "C1124",
+    "R146",
+    "TP34",
+    "U13"
+   ],
+   "phase_side_test_point": [
+    "TP34.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE5 shares a component with NVVDD only through L24"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L24 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1646,17 +2010,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L24, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L24, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1668,7 +2032,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L14 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L14 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L14.1 sits on PS_NVVDD_PHASE6 and L14.2 sits on NVVDD. PS_NVVDD_PHASE6 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L14 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE6 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE6 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE6 at two points that do not share NVVDD (that net carries its own lab test point pad, TP55.1, VERIFIED on PS_NVVDD_PHASE6 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L14-4W-DCR",
@@ -1685,7 +2049,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP55.1, is VERIFIED on PS_NVVDD_PHASE6 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1701,14 +2065,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L14"
+   ],
+   "phase_net": "PS_NVVDD_PHASE6",
+   "phase_net_components": [
+    "C1122",
+    "L14",
+    "R141",
+    "TP55",
+    "U8"
+   ],
+   "phase_net_members": [
+    "C1122.1",
+    "L14.1",
+    "R141.1",
+    "TP55.1",
+    "U8.16",
+    "U8.17",
+    "U8.18",
+    "U8.19",
+    "U8.20",
+    "U8.21",
+    "U8.22",
+    "U8.23",
+    "U8.24",
+    "U8.25",
+    "U8.26"
+   ],
+   "phase_net_other_components": [
+    "C1122",
+    "R141",
+    "TP55",
+    "U8"
+   ],
+   "phase_side_test_point": [
+    "TP55.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE6 shares a component with NVVDD only through L14"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L14 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1723,17 +2147,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L14, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L14, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1745,7 +2169,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L26 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L26 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L26.1 sits on PS_NVVDD_PHASE7 and L26.2 sits on NVVDD. PS_NVVDD_PHASE7 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L26 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE7 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE7 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE7 at two points that do not share NVVDD (that net carries its own lab test point pad, TP62.1, VERIFIED on PS_NVVDD_PHASE7 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L26-4W-DCR",
@@ -1762,7 +2186,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP62.1, is VERIFIED on PS_NVVDD_PHASE7 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1778,14 +2202,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L26"
+   ],
+   "phase_net": "PS_NVVDD_PHASE7",
+   "phase_net_components": [
+    "C1107",
+    "L26",
+    "R153",
+    "TP62",
+    "U6"
+   ],
+   "phase_net_members": [
+    "C1107.1",
+    "L26.1",
+    "R153.1",
+    "TP62.1",
+    "U6.16",
+    "U6.17",
+    "U6.18",
+    "U6.19",
+    "U6.20",
+    "U6.21",
+    "U6.22",
+    "U6.23",
+    "U6.24",
+    "U6.25",
+    "U6.26"
+   ],
+   "phase_net_other_components": [
+    "C1107",
+    "R153",
+    "TP62",
+    "U6"
+   ],
+   "phase_side_test_point": [
+    "TP62.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE7 shares a component with NVVDD only through L26"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L26 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1800,17 +2284,17 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L26, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L26, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire; the same clip pair, the same span, the same polarity order for all eight rows pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire; the same clip pair, the same span, the same wire set for all eight rows; probe order L21, L16, L22, L18, L24, L14, L26, L13 forward, then the same eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21), with the probes removed and re-set between orders; five or more readings per row per probe set; two probe sets per row; pad-centre span 7.58 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
-  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings",
-  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
+  "can_establish": "can establish: that two physically comparable segments read apart or together under identical conditions. cannot establish: an absolute defect verdict without a threshold the user states and justifies. plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+  "cannot_establish": "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); a defect verdict on any one phase, which stays a lead only",
   "comparability": {
-   "basis": "identical shape/device/pad/span",
+   "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row",
    "comparable-set": [
     "L21",
     "L16",
@@ -1822,7 +2306,7 @@
     "L13"
    ]
   },
-  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L13 DEVICE 0.22uH is an inductance-class marker, never an ohm value K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin.",
+  "expected": "K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: L13 DEVICE 0.22uH is an inductance-class marker, never an ohm value NET LINK (VERIFIED net facts, INFERRED conclusion): in the file L13.1 sits on PS_NVVDD_PHASE8 and L13.2 sits on NVVDD. PS_NVVDD_PHASE8 is a small net: 15 members over 5 components, and the ONLY one of those components that also has a pad on NVVDD is L13 itself (the others are a DrMOS pad group, one cap of the 820pF class, one zero-value resistor and one lab test point, named in the model facts). INFERRED from that, inside the model: this inductor is the single DC link between its phase switch node PS_NVVDD_PHASE8 and the shared NVVDD rail - there is no second modelled path out of PS_NVVDD_PHASE8 that a four-wire reading here could be taking. The eight readings should therefore agree with each other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets, both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see through an IC or semiconductor part, and the shared rail carries the power stage and the IC population. A reproducible single-phase outlier justifies localizing attention to that phase inductor and its joint, then magnification of that joint; it does not justify a defect verdict, and never any soldering or heat step as a diagnostic here. M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from K3 PARALLEL PATHS (decides what a number means). Model view: no alternate path the model can see within 3 parts; the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets (NVVDD carries 848 members including {'ic': 660, 'semi': 0} IC/semiconductor entries; seven other phase inductors also reach NVVDD; 27 ferrite-class parts carry 3-6 nets each and are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: isolate one phase by measuring its own stage net PS_NVVDD_PHASE8 at two points that do not share NVVDD (that net carries its own lab test point pad, TP54.1, VERIFIED on PS_NVVDD_PHASE8 and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass K4 COMPARABILITY. Only these segments may be compared with this one: the other seven phase inductors, taken in the stated order and again in reverse order. Basis (from the file): identical SHAPE IND_NONRKO_TH_100X072_B 0 0, identical DEVICE 0.22uH, identical pad (dia 2.3 mm through-hole), pad-centre span 7.58 mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row. Compare with identical probe type, identical span, identical polarity order, identical force/sense arrangement, same meter, same session. Anything not in that list is not comparable (different span, different pad size, different channel role, or a different part shape). K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question. Labelled IN-CIRCUIT EFFECTIVE RESISTANCE unless the model shows no alternate path and no semiconductor or unknown-DCR part lies on it. A four-wire instrument removes lead resistance from the measurement; it does not isolate one part's DCR from the circuit around it. Do not declare an inductor defective solely on an anomalous in-circuit reading: a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint), and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step at all in this unpowered plan.",
   "group": "M3",
   "hypotheses": "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
   "id": "M3-L13-4W-DCR",
@@ -1839,7 +2323,7 @@
    "test_current": "UNKNOWN",
    "test_temperature_C": "UNKNOWN"
   },
-  "isolation_procedure_named_not_performed": "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
+  "isolation_procedure_named_not_performed": "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not share NVVDD (its own lab test point pad, TP54.1, is VERIFIED on PS_NVVDD_PHASE8 and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
   "kind": "measurement",
   "model_facts_from_file": {
    "alt_paths_model_count": 0,
@@ -1855,14 +2339,74 @@
    },
    "nvvdd_members": 848,
    "other_model_paths": [],
+   "phase_link_shared_component": [
+    "L13"
+   ],
+   "phase_net": "PS_NVVDD_PHASE8",
+   "phase_net_components": [
+    "C1125",
+    "L13",
+    "R150",
+    "TP54",
+    "U7"
+   ],
+   "phase_net_members": [
+    "C1125.1",
+    "L13.1",
+    "R150.1",
+    "TP54.1",
+    "U7.16",
+    "U7.17",
+    "U7.18",
+    "U7.19",
+    "U7.20",
+    "U7.21",
+    "U7.22",
+    "U7.23",
+    "U7.24",
+    "U7.25",
+    "U7.26"
+   ],
+   "phase_net_other_components": [
+    "C1125",
+    "R150",
+    "TP54",
+    "U7"
+   ],
+   "phase_side_test_point": [
+    "TP54.1"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
    "semis_on_nvvdd": {
     "ic": 660,
     "semi": 0
    },
+   "single_modelled_link": [
+    "VERIFIED: PS_NVVDD_PHASE8 shares a component with NVVDD only through L13"
+   ],
    "span_mm": 7.58
   },
-  "next_if_suspicious": "",
-  "polarity": "A-B for all eight, then B-A for all eight (record both orders)",
+  "next_if_suspicious": "if this row differs reproducibly (both probe sets, both polarity orders, apart by more than the spread of the repeats): it is a LEAD, not a verdict - localize attention to L13 and its joint, magnify the joint (macro camera), and only the J15 two-condition rule (localization PLUS through-hole padstack confirmation) may then consider a T12 touch-up, never soldering here as a diagnostic step; if it differs in one probe set or one polarity order only, log a placement artefact and take no action",
+  "polarity": "A-B for all eight in the order L21, L16, L22, L18, L24, L14, L26, L13, then B-A for all eight in reverse order (L13, L26, L14, L24, L18, L22, L16, L21); record both orders and which order each value came from",
   "probes": [
    {
     "physical": "through-hole pad PAD_PTH_230C180P, dia 2.3 mm - through-hole pad; clip on the hole's rim, not on the pad face centre",
@@ -1877,7 +2421,7 @@
     "role": "probe B"
    }
   ],
-  "purpose": "resistance across phase inductor L13, identical four-wire placement for all eight",
+  "purpose": "resistance across phase inductor L13, identical four-wire placement for all eight; M3 ORDER RULE: probe the eight in this order L21, L16, L22, L18, L24, L14, L26, L13, then take the same eight again in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row (the first set with the probes left in place, then the probes removed and both points re-set for the second set); record which order each value came from",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
@@ -1887,7 +2431,7 @@
   "can_establish": "that the readings are linked, which is why a spread among them is not automatically a fault",
   "cannot_establish": "any isolated per-phase value",
   "comparability": "n/a",
-  "expected": "The model finds 1 passive-only route(s) between the phase-1 net and the phase-2 net within 3 parts, all through ['L21', 'L16'] and the shared net NVVDD. So two phase readings are not independent measurements of two parts. K3 PARALLEL PATHS (decides what a number means). Model view: alternate paths the model can see (max 3 parts); the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets ({'ic': 660, 'semi': 0} IC/semiconductor members sit on NVVDD; 27 multi-net ferrite-class parts are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: n/a K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin. K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: where the file states a value it is quoted as a fact and used only as a model reference K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. Do not declare an inductor defective solely on an anomalous in-circuit reading: eight inductors share the rail NVVDD, the model sees other phases and power stages on that rail, and the IC and semiconductor circuitry is invisible to the model, so an outlier can come from any of those paths (INFERRED). What a reading here can do is move a next step (microscope, isolation on a fixture, or a lab four-wire of a neighbour) - not close a verdict.",
+  "expected": "The model finds 1 passive-only route(s) between the phase-1 net and the phase-2 net within 3 parts, all through ['L21', 'L16'] and the shared net NVVDD. So two phase readings are not independent measurements of two parts. K3 PARALLEL PATHS (decides what a number means). Model view: alternate paths the model can see (max 3 parts); the model cannot see anything through an IC or semiconductor part, or through a part carrying more than two nets ({'ic': 660, 'semi': 0} IC/semiconductor members sit on NVVDD; 27 multi-net ferrite-class parts are not crossed by the model). So unless the segment is provably alone, the reading is an in-circuit effective resistance, not an isolated DCR. The isolation procedure that would be needed is named but NOT performed automatically: n/a NET LINK (VERIFIED, then INFERRED): VERIFIED: PS_NVVDD_PHASE1 shares a component with NVVDD only through L21; VERIFIED: PS_NVVDD_PHASE2 shares a component with NVVDD only through L16; VERIFIED: PS_NVVDD_PHASE3 shares a component with NVVDD only through L22; VERIFIED: PS_NVVDD_PHASE4 shares a component with NVVDD only through L18; VERIFIED: PS_NVVDD_PHASE5 shares a component with NVVDD only through L24; VERIFIED: PS_NVVDD_PHASE6 shares a component with NVVDD only through L14; VERIFIED: PS_NVVDD_PHASE7 shares a component with NVVDD only through L26; VERIFIED: PS_NVVDD_PHASE8 shares a component with NVVDD only through L13. INFERRED from that: each phase switch node reaches the shared NVVDD rail through its own inductor only, so the eight M3 readings are comparable with each other, and a reproducible single-phase outlier is a LEAD (localize, magnify), never a verdict and never a soldering or heat step as a diagnostic here. M3 ORDER RULE: forward L21, L16, L22, L18, L24, L14, L26, L13, then reverse L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two probe sets per row. K7 SAFETY. The card stays out of the PC, disconnected and unpowered. Before any resistance row: a residual-voltage check with the meter's DC-volts mode (where the meter has one) or the ordinary DMM, on both rails, before probes go on the circuitry. The milliohm meter is never used as a bench supply and never injects power into the GPU - its force current is a measurement force inside the instrument's own compliance limit, not a supply to the card. Never drag probes across adjacent pads; set them down, lift, re-set. Never lift a component terminal, never desolder anything to get a measurement. No hot air, no heat gun, no hair dryer; the T12 iron is not used as part of this pass. Stable fixtures and appropriate Kelvin probes: a clip on a through-hole or a large pad, not on a 0.4 mm-pitch IC pin. K9 READING MEANING. Keep three columns apart: (1) measured readings in milliohms/ohms as the instrument shows them, (2) model-derived values from values the file states (the file's own DEVICE string, quoted as a fact; a model reference, not a specification), and (3) inferred behaviour (clearly labelled INFERRED). A uH/nH DEVICE value is an inductance class marker in the file; it is never converted to ohms and never used as an ohm value anywhere. For inductors the target of the measurement is DC winding resistance, NOT inductance: where the file states a value it is quoted as a fact and used only as a model reference K5 NO ARBITRARY THRESHOLD. Do not impose a milliohm pass/fail number. The decision comes from the user's stated criterion: nominal from the file where the file states a value, plus the spread of the user's own repeated readings, plus the repeatability of the probe placement. A difference is only interesting if it is stable across repeats and larger than the spread. Do not declare an inductor defective solely on an anomalous in-circuit reading: eight inductors share the rail NVVDD, the model sees other phases and power stages on that rail, and the IC and semiconductor circuitry is invisible to the model, so an outlier can come from any of those paths (INFERRED). What a reading here can do is move a next step (microscope, isolation on a fixture, or a lab four-wire of a neighbour) - not close a verdict.",
   "group": "M3",
   "hypotheses": "hypothesis (c)",
   "id": "M3-XPHASE-PATHS",
@@ -1911,17 +2455,47 @@
    "paths": [
     "L21",
     "L16"
+   ],
+   "probe_order_forward": [
+    "L21",
+    "L16",
+    "L22",
+    "L18",
+    "L24",
+    "L14",
+    "L26",
+    "L13"
+   ],
+   "probe_order_reverse": [
+    "L13",
+    "L26",
+    "L14",
+    "L24",
+    "L18",
+    "L22",
+    "L16",
+    "L21"
+   ],
+   "single_link_verified": [
+    "VERIFIED: PS_NVVDD_PHASE1 shares a component with NVVDD only through L21",
+    "VERIFIED: PS_NVVDD_PHASE2 shares a component with NVVDD only through L16",
+    "VERIFIED: PS_NVVDD_PHASE3 shares a component with NVVDD only through L22",
+    "VERIFIED: PS_NVVDD_PHASE4 shares a component with NVVDD only through L18",
+    "VERIFIED: PS_NVVDD_PHASE5 shares a component with NVVDD only through L24",
+    "VERIFIED: PS_NVVDD_PHASE6 shares a component with NVVDD only through L14",
+    "VERIFIED: PS_NVVDD_PHASE7 shares a component with NVVDD only through L26",
+    "VERIFIED: PS_NVVDD_PHASE8 shares a component with NVVDD only through L13"
    ]
   },
   "next_if_suspicious": "",
   "polarity": "n/a",
   "probes": [],
-  "purpose": "how the model's own paths link two different phases, i.e. what an eight-way comparison is really comparing",
+  "purpose": "how the model's own paths link two different phases, i.e. what an eight-way comparison is really comparing; and the same single-link fact that makes the eight rows comparable at all",
   "reading_protocol": "K6 READING PROTOCOL (required on every numeric row). 5 or more stable readings without moving the probes; then remove and replace the probes and take the same set again. Report mean, minimum, maximum and spread for each set, and the two sets side by side (spread between sets = placement repeatability). Record the test temperature and the instrument test current with the readings. A set with a spread larger than the difference being investigated cannot answer the question.",
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file pad-centre span 6.73 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file; pad-centre span 6.73 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "whether a difference comes from a joint, a via, a copper plane or the placement",
@@ -1975,7 +2549,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file pad-centre span 5.88 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file; pad-centre span 5.88 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "whether a difference comes from a joint, a via, a copper plane or the placement",
@@ -2029,7 +2603,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file pad-centre span 6.43 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; both points on the SAME net in the file; pad-centre span 6.43 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "whether a difference comes from a joint, a via, a copper plane or the placement",
@@ -2083,7 +2657,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 25.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 25.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "isolated DCR of the slot channel",
@@ -2139,7 +2713,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 24.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 24.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "isolated DCR of the slot channel",
@@ -2195,7 +2769,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 26.15 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 26.15 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "isolated DCR of the slot channel",
@@ -2251,7 +2825,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 25.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 25.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "isolated DCR of the slot channel",
@@ -2307,7 +2881,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 24.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 24.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "isolated DCR of the slot channel",
@@ -2363,7 +2937,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 14.08 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 14.08 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "the joint's ohm value alone",
@@ -2423,7 +2997,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 4.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 4.48 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "the joint's ohm value alone",
@@ -2483,7 +3057,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 115.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 115.84 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "a joint value on its own",
@@ -2540,7 +3114,7 @@
   "risk": "gentle only: card flat and fully supported; no pressing on any SMD part, no bending the PCB, nothing near the GPU or GDDR6 BGA packages, no heating; set probes down and lift, never drag them; a fault that only appears under load or flex can pass every static row"
  },
  {
-  "arrangement": "four-wire Kelvin clips pad-centre span 24.4 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
+  "arrangement": "four-wire Kelvin clips; pad-centre span 24.4 mm. The borrowed clip arrangement is UNKNOWN; a candidate clip set is listed in instrument_shortlist.md with a maximum jaw opening of 7.9 mm (SNIPPET, not a specification of this instrument), so confirm the clip fit physically before planning the row.",
   "authorization": "AWAITING-INSTRUMENT-CONFIRMATION",
   "can_establish": "can establish: a low-resistance reading with the lead resistance removed from the result, and a repeatability figure (spread) for a fixed probe placement. cannot establish: that the reading is the isolated DCR of one part; whether a difference comes from a joint, a via, a copper plane, a parallel path, or the probe placement itself.",
   "cannot_establish": "a joint value on its own",

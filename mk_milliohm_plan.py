@@ -24,7 +24,16 @@ TITLES = {
 NOTE = {
     "M0": ("Nothing in this group is a card measurement. The gate row exists to stop actuation: "
            "the mission forbids measurements on populated GPU circuitry before the instrument's "
-           "test current and maximum/compliance voltage are checked. Fill the identity table first."),
+           "test current and maximum/compliance voltage are checked. Fill the identity table first. "
+           "The gate now states concrete limits, written as an ENGINEERING JUDGEMENT of this plan and "
+           "not as a specification of the borrowed instrument: use the lowest test current the instrument "
+           "can be set to, prefer 100 mA or less, and never accept a test current above 1 A; for any row "
+           "touching NVVDD or a PS_NVVDD_PHASEn switch node require the compliance / open-circuit (test) "
+           "voltage actually in use to be 0.5 V or less and prefer a dry-circuit (no-force) mode where the "
+           "instrument offers one. If the instrument cannot be set inside that envelope, record what it "
+           "can be set to and do not run M3 at all: leave those eight rows gated and write 'do not run M3' "
+           "with the limit that could not be met. The instrument's own model, test current and compliance "
+           "voltage stay UNKNOWN until read off the instrument or its manual."),
     "M1": ("Both shunts are the same SHAPE with the same DEVICE marker in the file, so they are the "
            "only genuinely comparable pair in this pass. Force terminals are the two large pads, "
            "sense terminals the two small pads (terminal roles from file geometry, INFERRED); "
@@ -35,9 +44,20 @@ NOTE = {
            "each is compared with itself across repeats. The target is DC winding resistance. The "
            "file-stated DEVICE marker is 1uH-class for both, which is never an ohm value."),
     "M3": ("All eight use identical SHAPE, identical DEVICE, identical through-hole pad and identical "
-           "pad-centre span in the file, so the eight readings are comparable with each other - but "
-           "they share the NVVDD rail, so each reading is an in-circuit effective resistance, not one "
-           "part's DCR. Do not call any inductor defective on an anomalous in-circuit reading alone."),
+           "pad-centre span in the file, so the eight readings are comparable with each other - and the "
+           "net facts say why: for each of the eight, its phase switch node net shares a component with "
+           "NVVDD only through that inductor (VERIFIED in the file), so INFERRED from the model, that "
+           "inductor is the single DC link between its switch node and the shared rail, there is no second "
+           "modelled path out of that net, and the eight readings should agree. "
+           "M3 PROBE ORDER RULE: L21, L16, L22, L18, L24, L14, L26, L13, then the same eight in reverse "
+           "order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe set; two "
+           "probe sets per row (probes removed and re-set between sets). Each reading is still an in-circuit "
+           "effective resistance, not one part's DCR, because the eight share the NVVDD rail. A reproducible "
+           "single-phase outlier is a LEAD, not a verdict: the DrMOS internals behind these switch nodes are "
+           "not in the file (UNKNOWN) and this model cannot see through an IC or semiconductor part. Do not "
+           "declare any inductor defective on an anomalous in-circuit reading; localize, magnify the "
+           "through-hole joint, and only the J15 two-condition rule (localization PLUS through-hole padstack "
+           "confirmation) may then consider a T12 touch-up - never soldering as a diagnostic experiment."),
     "M4": ("These are same-net or channel segments; the model states no ohm value for them, so there is "
            "no expected number. Four-wire removes lead resistance from the result; it does not remove "
            "trace geometry, copper planes, vias or parallel paths from the meaning of the number. "
@@ -139,6 +159,29 @@ def worksheet(path):
            "Source data: milliohm_tests.json holds every generated row with its full generated text (expected, can "
            "establish, cannot establish, isolation, comparability, model facts). The instrument candidates and their "
            "tagged numbers are in instrument_shortlist.md; the fields still to record are in instrument_id_wishlist.md.",
+           "",
+           "GATE ENVELOPE (engineering judgement stated by this plan, NOT a specification of the borrowed instrument and "
+           "NOT an instrument fact): use the lowest test current the instrument can be set to; prefer a test current of "
+           "100 mA or less; never accept a test current above 1 A on any row of this pass. For every row whose probe sits "
+           "on NVVDD or on a PS_NVVDD_PHASEn switch node, require the compliance / open-circuit (test) voltage actually "
+           "in use to be 0.5 V or less, and prefer a dry-circuit (no force) mode where the instrument offers one, because "
+           "that is where a switching node would act. Write the values the instrument was actually set to beside the gate "
+           "rows. If the instrument cannot be set inside this envelope: do not run M3 at all - leave those eight blocks "
+           "gated and write 'do not run M3' here, naming the limit that could not be met.",
+           "",
+           "M3 PROBE ORDER RULE (applies to the eight M3 blocks): probe L21, L16, L22, L18, L24, L14, L26, L13, then the "
+           "same eight in reverse order L13, L26, L14, L24, L18, L22, L16, L21; five or more readings per row per probe "
+           "set; two probe sets per row, with the probes removed and re-set between sets; record which order each value "
+           "came from. NET LINK (VERIFIED in the file, then INFERRED): for each of the eight, its phase switch node net "
+           "shares a component with NVVDD only through that inductor, so inside the model that inductor is the single DC "
+           "link between its switch node and the shared rail, and the eight readings should agree. Where one of the eight "
+           "disagrees reproducibly (both probe sets, both polarity orders, larger than the spread of the repeats), that is "
+           "a LEAD, not a verdict; the DrMOS internals are not in the file (UNKNOWN).",
+           "",
+           "DECISION TABLE (what a result pattern justifies, and what it does not): see the 'Decision table' section of "
+           "MILLIOHM_PLAN.md. In short - a reproducible single-phase outlier localizes attention only; a joint touch-up "
+           "is considered only under the J15 two-condition rule (localization PLUS through-hole padstack confirmation); "
+           "soldering is never a diagnostic step.",
            ""]
     n = 0
     for t in MM:
@@ -157,6 +200,10 @@ def worksheet(path):
         out.append(f"- isolation procedure if needed (named, NOT performed here): {t['isolation_procedure_named_not_performed']}")
         out.append(f"- comparable only with: {t['comparability'] if isinstance(t['comparability'], str) else json.dumps(t['comparability'])}")
         out.append(f"- model facts from the file (VERIFIED): {facts_cell(t)}")
+        if t.get("next_if_suspicious"):
+            out.append(f"- next step if the reading looks off (generated, not a repair decision): {t['next_if_suspicious']}")
+            out.append(f"- decision-table check before any joint action: see the 'Decision table' section of MILLIOHM_PLAN.md"
+                       " - a reproducible outlier localizes attention only, and a joint touch-up is considered only under the J15 two-condition rule (localization PLUS through-hole padstack confirmation); soldering is never a diagnostic experiment.")
         if t["kind"] in ("measurement", "pairing-check", "comparison"):
             out.append("- set 1 (probes placed once, then NOT moved): "
                        + " ".join(f"r{i+1} {blank()}" for i in range(6))

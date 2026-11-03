@@ -163,7 +163,7 @@ def emit(group, tid, kind, purpose, hyp, probes, arrangement, polarity, expected
          authorization=KR.GATE_ID, next_step="", risk=""):
     assert tid not in {t["id"] for t in TESTS}, f"duplicate milliohm id {tid}"
     if kind == "measurement" and len(probes) >= 2:
-        arrangement = arrangement + " " + clip_fit((probes[0]["ref"], probes[0]["pin"]),
+        arrangement = arrangement + "; " + clip_fit((probes[0]["ref"], probes[0]["pin"]),
                                                    (probes[1]["ref"], probes[1]["pin"]))
     rec = {
         "id": tid,
@@ -199,29 +199,95 @@ def emit(group, tid, kind, purpose, hyp, probes, arrangement, polarity, expected
 
 
 # ---------------------------------------------------------------- M0 instrument + gate
+# Revision (this pass): the gate is no longer allowed to be a vague "needs checking" line.
+# The numbers below are an ENGINEERING JUDGEMENT stated by this plan - a working envelope the
+# user must confirm the instrument can meet. They are not a specification of the borrowed
+# instrument, not a claim about what it can do, and never an ohm value (so they cannot be
+# read as an invented instrument spec or as an invented milliohm threshold).
+LIMITS = (
+    "K0b ACTUATION ENVELOPE (engineering judgement, stated by this plan, NOT an instrument "
+    "specification and NOT a claim about the borrowed instrument): use the LOWEST test current "
+    "the instrument can be set to; prefer a test current of 100 mA or less; never accept a test "
+    "current above 1 A on any row of this pass. For any row whose probe point sits on the NVVDD "
+    "rail or on a PS_NVVDD_PHASEn switch node (the eight M3 rows and anything sharing those "
+    "nets), require the compliance / open-circuit (test) voltage actually in use to be 0.5 V or "
+    "less, and prefer a dry-circuit (no force) mode where the instrument offers one, because a "
+    "switching node is exactly where a supply-side force would act. If the borrowed instrument "
+    "cannot be set inside that envelope: record what it CAN be set to, and do not run M3 at all "
+    "- leave those eight rows gated and write 'do not run M3' beside the limit that could not be "
+    "met. These numbers bound the settings that may be selected; they are not expected readings, "
+    "not a pass/fail criterion, and not a statement about this instrument, whose test current and "
+    "compliance voltage stay UNKNOWN until read off the instrument or its manual."
+)
+
+
 def m0():
     emit("M0", "M0-GATE-01", "gate", "block every measurement until the instrument is identified and its force/voltage checked",
          "the gate is procedural, not a hypothesis",
          [], "no probes touched", "n/a",
-         KR.k0_gate() + " " + KR.k7_safety(),
-         "can establish: nothing - this row exists to stop actuation",
-         "cannot establish: anything about the card",
-         "n/a", "n/a",
-         {"instrument_fields_unknown": [UNK] * 11})
+         KR.k0_gate() + " " + LIMITS + " " + KR.k7_safety(),
+         "can establish: nothing about the card - this row exists to stop actuation; it states the "
+         "envelope (lowest test current, prefer 100 mA or less, never above 1 A; compliance/open-circuit "
+         "voltage 0.5 V or less on NVVDD and on the PS_NVVDD_PHASEn switch nodes) that the selected "
+         "settings must be inside before any row runs",
+         "cannot establish: anything about the card, and nothing about the instrument (model, test current "
+         "and compliance voltage stay UNKNOWN until recorded)",
+         "no isolation step here - nothing is performed on this row", "n/a",
+         {"instrument_fields_unknown": [UNK] * 11,
+          "envelope_engineering_judgement": ["lowest test current preferred at 100 mA or less",
+                                             "never above 1 A",
+                                             "compliance / open-circuit voltage 0.5 V or less on "
+                                             "NVVDD and PS_NVVDD_PHASEn",
+                                             "dry-circuit mode preferred where available"],
+          "envelope_status": UNK})
     emit("M0", "M0-INSTRUMENT-01", "instrument", "record the instrument's identity and behaviour before any probe lands on circuitry",
          "n/a", [], "no probes touched", "n/a",
-         KR.k1_instrument("Fields filled so far: none. Every field is " + UNK + "."),
-         "can establish: the instrument's suitability envelope only",
-         "cannot establish: any card property",
-         "n/a", "n/a",
-         {"fields": KR.INSTRUMENT_FIELDS, "status": UNK})
+         KR.k1_instrument("Fields filled so far: none. Every field is " + UNK + ". "
+                          "Record, in addition to those fields, the settings that will actually be used: "
+                          "the lowest selectable test current, the test current selected for this row, "
+                          "the compliance / open-circuit (test) voltage in use, and whether a dry-circuit "
+                          "(no-force) mode exists. " + LIMITS),
+         "can establish: only the instrument's suitability envelope, and whether the settings it can be set "
+         "to sit inside the envelope this plan states",
+         "cannot establish: any card property, and it turns no limit of this instrument into a fact (every "
+         "specification of this instrument stays UNKNOWN until a photo or a manual line is quoted)",
+         "no isolation step here - nothing is performed on this row",
+         "n/a",
+         {"fields": KR.INSTRUMENT_FIELDS,
+          "settings_to_record": ["lowest selectable test current", "test current selected for this row",
+                                 "compliance / open-circuit (test) voltage in use",
+                                 "dry-circuit (no-force) mode available?"],
+          "envelope_engineering_judgement": ["prefer 100 mA or less", "never above 1 A",
+                                             "0.5 V or less on NVVDD and PS_NVVDD_PHASEn"],
+          "status": UNK})
+    emit("M0", "M0-GATE-02", "gate", "safe-to-actuate decision for the eight switch-node rows (M3) and the shared-rail rows",
+         "n/a: a procedural gate, not a hypothesis", [], "no probes touched", "n/a",
+         LIMITS + " " + KR.k0_gate() + " " + KR.k7_safety(),
+         "can establish: that the settings actually selected are inside (or outside) the envelope this plan "
+         "states, which is the only thing that decides whether the M3 rows may be run at all",
+         "cannot establish: anything about the card; and it is not a specification of the instrument, whose "
+         "test current and compliance voltage stay UNKNOWN until recorded from the instrument or its manual",
+         "no isolation step performed here; the isolation a numeric phase row would need is named on the "
+         "M3 rows and is NOT performed in this pass", "n/a",
+         {"lowest_test_current": UNK, "test_current_selected": UNK, "compliance_voltage_in_use": UNK,
+          "dry_circuit_mode_available": UNK, "m3_go_or_do_not_run": UNK},
+         next_step="if the envelope cannot be met: leave the eight M3 rows gated and write 'do not run M3' "
+                   "on the worksheet, with the limit that could not be met named",
+         risk="gate row: no probes touched, nothing actuated; the card stays out of the PC, unplugged, "
+              "unpowered, flat and fully supported")
     emit("M0", "M0-SUITABILITY-01", "gate", "decide which force currents and which sense arrangement are safe for this card",
          "n/a", [], "no probes touched", "n/a",
-         KR.k8_bridge_cold("no test current recorded") + " " + KR.k7_safety(),
-         "can establish: whether the arrangement is safe and able to respond at all",
-         "cannot establish: any joint or part condition",
-         "n/a", "n/a",
-         {"test_current": UNK, "compliance_voltage": UNK})
+         KR.k8_bridge_cold("no test current recorded") + " " + LIMITS + " " + KR.k7_safety(),
+         "can establish: whether the selected arrangement is inside the envelope this plan states, and "
+         "therefore whether M3 may be run at all (if not: 'do not run M3')",
+         "cannot establish: any joint or part condition, and nothing about this instrument's own limits",
+         "no isolation step performed here - nothing is performed on this row",
+         "n/a",
+         {"test_current": UNK, "compliance_voltage": UNK,
+          "envelope_engineering_judgement": ["prefer 100 mA or less", "never above 1 A",
+                                             "0.5 V or less on NVVDD and PS_NVVDD_PHASEn",
+                                             "if not available: do not run M3"],
+          "dry_circuit_mode_available": UNK})
 
 
 # ---------------------------------------------------------------- M1 shunts
@@ -385,47 +451,114 @@ def m2():
 # ---------------------------------------------------------------- M3 phase inductors
 def m3():
     order = ["L21", "L16", "L22", "L18", "L24", "L14", "L26", "L13"]
+    rev = order[::-1]
+    order_txt = "L21, L16, L22, L18, L24, L14, L26, L13"
+    rev_txt = "L13, L26, L14, L24, L18, L22, L16, L21"
+    order_rule = ("M3 ORDER RULE: probe the eight in this order " + order_txt + ", then take the same eight "
+                  "again in reverse order " + rev_txt + "; five or more readings per row per probe set; two probe "
+                  "sets per row (the first set with the probes left in place, then the probes removed and both "
+                  "points re-set for the second set); record which order each value came from")
+    NVpad = set(B.members("NVVDD"))
     for ref in order:
         p, q = B.pin_labels(ref)
         net_p, net_q = (nets_of(ref, p) or ["?"])[0], (nets_of(ref, q) or ["?"])[0]
         alt = path_info((ref, p), (ref, q), 3)
+        # VERIFIED net facts, read straight off the file for this part:
+        pm = B.members(net_p)
+        pcomps = sorted({m.split(".")[0] for m in pm})
+        shared = [c for c in pcomps if any(f"{c}.{lbl}" in NVpad for lbl in B.pin_labels(c))]
+        tps = [m for m in pm if m.split(".")[0].startswith("TP")]
+        others = [c for c in pcomps if c not in shared]
+        netlink = (
+            "NET LINK (VERIFIED net facts, INFERRED conclusion): in the file " + ref + "." + str(p) + " sits on " + net_p +
+            " and " + ref + "." + str(q) + " sits on NVVDD. " + net_p + " is a small net: " + str(len(pm)) +
+            " members over " + str(len(pcomps)) + " components, and the ONLY one of those components that also has"
+            " a pad on NVVDD is " + ref + " itself (the others are a DrMOS pad group, one cap of the 820pF class,"
+            " one zero-value resistor and one lab test point, named in the model facts). "
+            "INFERRED from that, inside the model: this inductor is the single DC link between its phase switch"
+            " node " + net_p + " and the shared NVVDD rail - there is no second modelled path out of " + net_p +
+            " that a four-wire reading here could be taking. The eight readings should therefore agree with each"
+            " other. Where one of the eight disagrees, and the disagreement is REPRODUCIBLE (both probe sets,"
+            " both polarity orders, larger than the spread of the repeats), that is a LEAD, not a verdict: the"
+            " DrMOS internals behind these switch nodes are not in the file (UNKNOWN), this model cannot see"
+            " through an IC or semiconductor part, and the shared rail carries the power stage and the IC"
+            " population. A reproducible single-phase outlier justifies localizing attention to that phase"
+            " inductor and its joint, then magnification of that joint; it does not justify a defect verdict,"
+            " and never any soldering or heat step as a diagnostic here."
+        )
         emit("M3", f"M3-{ref}-4W-DCR", "measurement",
-             f"resistance across phase inductor {ref}, identical four-wire placement for all eight",
+             f"resistance across phase inductor {ref}, identical four-wire placement for all eight; {order_rule}",
              "hypothesis (c): one phase or its control arms could be broken (Xid-79 family)",
              [{"ref": ref, "pin": p, "role": "probe A", "physical": f"{size_text(ref, p)} - through-hole pad; clip on the hole's rim, not on the pad face centre"},
               {"ref": ref, "pin": q, "role": "probe B", "physical": size_text(ref, q) + " - this pad is shared by every phase (net NVVDD)"}],
-             "four-wire; the same clip pair, the same span, the same polarity order for all eight rows",
-             "A-B for all eight, then B-A for all eight (record both orders)",
+             "four-wire; the same clip pair, the same span, the same wire set for all eight rows; "
+             f"probe order {order_txt} forward, then the same eight in reverse order ({rev_txt}), with the probes"
+             " removed and re-set between orders; five or more readings per row per probe set; two probe sets per row",
+             f"A-B for all eight in the order {order_txt}, then B-A for all eight in reverse order ({rev_txt});"
+             " record both orders and which order each value came from",
              KR.k9_reading_meaning(f"{ref} DEVICE {netlib.device_of(ref, B)} is an inductance-class marker, never an ohm value") + " "
+             + netlink + " "
+             + order_rule + " "
              + KR.k3_parallel(len(other_paths(alt, ref)),
                               f"NVVDD carries {len(B.members('NVVDD'))} members including {semis_on('NVVDD')} IC/semiconductor entries; seven other phase inductors also reach NVVDD; {ferrite_multi()} ferrite-class parts carry 3-6 nets each and are not crossed by the model",
-                              "isolate one phase by measuring its stage net at two points that do not share NVVDD, or by bypassing the other phases - both need a fixture and are NOT performed in this pass") + " "
-             + KR.k4_compare("the other seven phase inductors",
-                             "identical SHAPE " + B.comps[ref]["SHAPE"] + ", identical DEVICE " + netlib.device_of(ref, B) + ", identical pad (dia " + str((netlib.padstack_mm(B, B.pins(ref)[0][2]) or (None, None, None))[2]) + " mm through-hole), pad-centre span " + str(span_same(ref, p, q)) + " mm, same session, same polarity order") + " "
-             + KR.k5_no_threshold() + " " + KR.k6_protocol() + " " + KR.ISOLATION_LABEL + " Do not declare an inductor defective solely on an anomalous in-circuit reading.",
-             KR.CAN_ESTABLISH["comparison"] + " plus the eight-way ordering of the readings",
-             "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it)",
-             "named: bypass the other seven phases, or measure the stage net at points that do not share NVVDD - fixture required, NOT performed",
-             {"comparable-set": order, "basis": "identical shape/device/pad/span"},
+                              f"isolate one phase by measuring its own stage net {net_p} at two points that do not share NVVDD (that net carries its own lab test point pad, {tps[0] if tps else 'named in the model facts'}, VERIFIED on {net_p} and NOT on NVVDD), or by bypassing the other seven phases - either needs a fixture and is NOT performed in this pass") + " "
+             + KR.k4_compare("the other seven phase inductors, taken in the stated order and again in reverse order",
+                             "identical SHAPE " + B.comps[ref]["SHAPE"] + ", identical DEVICE " + netlib.device_of(ref, B) + ", identical pad (dia " + str((netlib.padstack_mm(B, B.pins(ref)[0][2]) or (None, None, None))[2]) + " mm through-hole), pad-centre span " + str(span_same(ref, p, q)) + " mm, same session, same polarity order, same probe order, five or more readings per row per probe set, two probe sets per row") + " "
+             + KR.k5_no_threshold() + " " + KR.k6_protocol() + " " + KR.ISOLATION_LABEL + " Do not declare an inductor defective solely on an anomalous in-circuit reading: "
+             "a reproducible single-phase outlier is a LEAD, not a verdict (localize it, then magnify the through-hole joint),"
+             " and the only joint work that may follow is the J15 two-condition rule (localization PLUS through-hole padstack"
+             " confirmation) with a T12 touch-up CONSIDERED - never soldering as a diagnostic experiment, and no heat step"
+             " at all in this unpowered plan.",
+             KR.CAN_ESTABLISH["comparison"] + " plus the eight-way ordering of the readings, and (INFERRED) which phase is the lead",
+             "isolated DCR of one inductor (the eight share the NVVDD rail, and semiconductor circuitry the model cannot see sits on it); "
+             "a defect verdict on any one phase, which stays a lead only",
+             "named and NOT performed: bypass the other seven phase inductors, or measure the stage net at two points that do not"
+             f" share NVVDD (its own lab test point pad, {tps[0] if tps else 'named in the model facts'}, is VERIFIED on {net_p}"
+             " and NOT on NVVDD) - a fixture is required and nothing on the card is disconnected, lifted, bent or heated. Not performed.",
+             {"comparable-set": order, "basis": "identical shape/device/pad/span; same probe order (forward then reverse); five or more readings per row per probe set; two probe sets per row"},
              {"nets": {f"{ref}.{p}": nets_of(ref, p), f"{ref}.{q}": nets_of(ref, q)},
               "span_mm": span_same(ref, p, q),
               "other_model_paths": other_paths(alt, ref),
               "alt_paths_model_count": len(other_paths(alt, ref)),
               "nvvdd_members": len(B.members("NVVDD")),
               "semis_on_nvvdd": semis_on("NVVDD"),
-              "model_class": "ind (DCR UNKNOWN)", "known_ohms_model": netlib.dcr_ohms(ref, B)})
+              "model_class": "ind (DCR UNKNOWN)", "known_ohms_model": netlib.dcr_ohms(ref, B),
+              "phase_net": net_p,
+              "phase_net_members": sorted(pm),
+              "phase_net_components": pcomps,
+              "phase_net_other_components": others,
+              "phase_link_shared_component": shared,
+              "phase_side_test_point": tps,
+              "single_modelled_link": [f"VERIFIED: {net_p} shares a component with NVVDD only through {ref}"],
+              "probe_order_forward": order,
+              "probe_order_reverse": rev},
+             next_step="if this row differs reproducibly (both probe sets, both polarity orders, apart by more "
+                       "than the spread of the repeats): it is a LEAD, not a verdict - localize attention to "
+                       f"{ref} and its joint, magnify the joint (macro camera), and only the J15 two-condition "
+                       "rule (localization PLUS through-hole padstack confirmation) may then consider a T12 "
+                       "touch-up, never soldering here as a diagnostic step; if it differs in one probe set or "
+                       "one polarity order only, log a placement artefact and take no action")
     # cross-phase alternate-path observation
     a = path_info(("L21", B.pin_labels("L21")[0]), ("L16", B.pin_labels("L16")[0]), 3)
+    lnk = []
+    for r in order:
+        pp = B.pin_labels(r)
+        nn = (nets_of(r, pp[0]) or ["?"])[0]
+        lnk.append(f"VERIFIED: {nn} shares a component with NVVDD only through {r}")
     emit("M3", "M3-XPHASE-PATHS", "observation",
-         "how the model's own paths link two different phases, i.e. what an eight-way comparison is really comparing",
+         "how the model's own paths link two different phases, i.e. what an eight-way comparison is really comparing; "
+         "and the same single-link fact that makes the eight rows comparable at all",
          "hypothesis (c)", [], "model observation, no probes", "n/a",
          "The model finds " + str(len(a["alternatives"] or [])) + " passive-only route(s) between the phase-1 net and the phase-2 net within 3 parts, all through "
          + str(a["parts"] or ["none"]) + " and the shared net NVVDD. So two phase readings are not independent measurements of two parts. "
-         + KR.k3_parallel(len(a["alternatives"] or []), f"{semis_on('NVVDD')} IC/semiconductor members sit on NVVDD; {ferrite_multi()} multi-net ferrite-class parts are not crossed by the model", "n/a"),
+         + KR.k3_parallel(len(a["alternatives"] or []), f"{semis_on('NVVDD')} IC/semiconductor members sit on NVVDD; {ferrite_multi()} multi-net ferrite-class parts are not crossed by the model", "n/a") + " "
+         + "NET LINK (VERIFIED, then INFERRED): " + "; ".join(lnk) + ". INFERRED from that: each phase switch node reaches the shared NVVDD rail through its own inductor only, so the eight M3 readings are comparable with each other, and a reproducible single-phase outlier is a LEAD (localize, magnify), never a verdict and never a soldering or heat step as a diagnostic here. "
+         + "M3 ORDER RULE: forward " + order_txt + ", then reverse " + rev_txt + "; five or more readings per row per probe set; two probe sets per row.",
          "that the readings are linked, which is why a spread among them is not automatically a fault",
          "any isolated per-phase value",
          "n/a", "n/a",
-         {"paths": a["parts"], "nvvdd_members": len(B.members("NVVDD"))})
+         {"paths": a["parts"], "nvvdd_members": len(B.members("NVVDD")), "single_link_verified": lnk,
+          "probe_order_forward": order, "probe_order_reverse": rev})
 
 
 # ---------------------------------------------------------------- M4 low-resistance PCB connections

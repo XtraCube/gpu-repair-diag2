@@ -19,7 +19,9 @@ Never merge (1) with (2). A model reference is not a prediction of an in-circuit
 ## Inductor and phase rules (M2, M3)
 
 - The eight phase inductors (`L21, L16, L22, L18, L24, L14, L26, L13`) are identical in the file: same SHAPE (`IND_NONRKO_TH_100X072_B`), same DEVICE (`0.22uH`), same through-hole pad (`PAD_PTH_230C180P`, dia 2.3 mm), same pad-centre span, pin 1 on `PS_NVVDD_PHASEn`, pin 2 on the shared rail `NVVDD` (VERIFIED member count 848). So the eight readings are comparable with each other under identical arrangement, order and session.
-- Because they share `NVVDD`, and because `NVVDD` carries a large IC population, a difference between phase readings is an in-circuit difference. Do not declare any inductor defective on an anomalous in-circuit reading; the required isolation (bypass the other phases, or measure a stage net at points that do not share `NVVDD`) needs a fixture and is named but not performed.
+- **NET LINK (VERIFIED net facts, then INFERRED conclusion).** VERIFIED, read off the file for each of the eight: its phase switch-node net (`PS_NVVDD_PHASE1` ... `PS_NVVDD_PHASE8`) is a small net of 15 members over 5 components, and the ONLY one of those components that also has a pad on `NVVDD` is that inductor itself - the other four are one `DrMOS` pad group, one cap of the 820pF class, one zero-value resistor, and one lab test point (`TP20.1` for phase 1) which sits on the phase net and NOT on `NVVDD`. INFERRED from that, inside the model only: each phase inductor is the single DC link between its switch node and the shared `NVVDD` rail - there is no second modelled path out of that net that a reading here could be taking, so the eight readings should agree with each other. They are therefore comparable at the level of "should be the same", not merely "measured the same way".
+- **M3 probe order rule:** forward `L21, L16, L22, L18, L24, L14, L26, L13`, then the same eight in reverse order `L13, L26, L14, L24, L18, L22, L16, L21`; five or more readings per row per probe set; **two** probe sets per row, probes removed and re-set between sets; record which order each value came from. A value that differs in only one set or one polarity order is a placement artefact or meter scatter, not a lead.
+- Because they share `NVVDD`, because `NVVDD` carries a large IC population, and because the internals of the `DrMOS` semi-conductor behind these switch nodes are not in the file (`UNKNOWN`), a difference between phase readings is an in-circuit difference. A reproducible single-phase outlier is a **LEAD, not a verdict**: it justifies localizing attention to that phase inductor and to its joint, then magnifying that joint (macro camera). Do not declare any inductor defective on an anomalous in-circuit reading, and do not touch a joint on that evidence: the required isolation (bypass the other phases, or measure a stage net at points that do not share `NVVDD`, using its own lab test point pad) needs a fixture and is named but not performed.
 - `L45` and `L44` are not directly comparable: different SHAPE, different pad size, different pad-centre span, different channel (8-pin input vs slot plug). Compare each with itself across repeats.
 
 ## M4 low-resistance segments: what a four-wire number does and does not remove
@@ -46,6 +48,27 @@ Never merge (1) with (2). A model reference is not a prediction of an in-circuit
 - Ferrite-class beads that carry 3-6 nets each are not crossed by the model at all, so any reading across them is unmodeled.
 - Whether the .cad matches this physical card at all (the G0 rows of the DMM plan test that; this pass assumes it and says so).
 - The University-lab oscilloscopes stay out of this pass by the user's own reasoning: the meter is five minutes away, the University is thirty minutes away and the card must be carried there. If that trip happens, it is a transport step (card out, unplugged, flat, supported, re-check the DMM plan's G0 rows after arrival), not a change to these rows.
+
+## Decision table (what a result pattern justifies, and what it does not)
+
+| Result pattern in this pass | What it justifies |
+| --- | --- |
+| The M0 gate rows are not filled, or the instrument cannot be set inside the gate envelope (lowest test current available, prefer 100 mA or less, never above 1 A; compliance / open-circuit voltage 0.5 V or less on `NVVDD` and on the `PS_NVVDD_PHASEn` nodes) | Do not actuate: no probes on populated circuitry. If the envelope cannot be met, write `do not run M3` and stop there. Nothing is measured, so nothing is inferred. |
+| A row's spread is as large as, or larger than, the difference being investigated (either probe set) | That row cannot answer its question. Repeat or re-place the probes; do not average it away, and do not localize from it. |
+| All eight M3 readings agree within their own spreads, in both probe sets and both polarity orders | No lead from this pass. State what was cleared, in the meter's own units, with the test current and test temperature recorded. This clears nothing that only appears under load or board flex, and calls nothing healthy. |
+| One M3 row reads reproducibly apart from the other seven (both probe sets, both polarity orders, apart by more than the spread of the repeats) | A LEAD, not a verdict: localize attention to that phase inductor and to its joint, then magnify the joint (macro camera). Do not declare that inductor defective, and do not act on it with solder or heat on this evidence - the `DrMOS` internals are `UNKNOWN`, and the outlier can come from the shared rail, a neighbouring phase, or the IC itself. |
+| One M3 row differs in one set or one polarity order only, inside the spread of the repeats | Placement artefact or meter scatter: a repeatability note. No localization. |
+| All eight M3 rows are gated, or M3 was not run | No phase conclusion at all. Say which rows were cleared and which were not run. |
+| A shunt bridge row reads "no response" | Name the two causes it could be: a broken internal joint, or a wrong terminal-role assumption. Inspect under magnification. Do not call it a defect. |
+| A reproducible single-phase outlier, **and** magnification of that joint, **and** the file's padstack confirms the part sits on a through-hole joint (`PAD_PTH_230C180P` dia 2.3 mm VERIFIED for the eight; also confirm physically that the joint being looked at is a through-hole joint, because the file-to-card match is UNVERIFIED) | The same two-condition touch-up rule the DMM plan states for `J15`: localization PLUS through-hole padstack confirmation. Only then may a `T12` touch-up be CONSIDERED, and that is a repair decision, not a measurement step. |
+| An M3 outlier alone, with no through-hole joint confirmation | Not enough for any joint action: an in-circuit reading on a shared rail is not one part's value. Keep tracing (the DMM plan's G1/G4 rows), then magnify. |
+| A four-pad shunt row with two probes inside and two outside | Pairing `UNKNOWN` and unverified: record only, no expected value, no verdict. |
+| Everything passes here, including the repeats, and the fault still appears under load | This pass has cleared only the static, unpowered things it can reach. Selling the card as-is with an honest description of what was cleared is legitimate. |
+
+**Never use soldering as a diagnostic experiment, and never use a joint touch-up as a way to obtain a
+measurement.** A touch-up is considered only under the two-condition rule above (localization PLUS
+through-hole padstack confirmation), never as a "fix it and see" step, and with no hot air, no heat
+gun and no hair dryer anywhere in this unpowered plan.
 
 ## Results log (blank; keep the post-cleaning electrical baseline from the DMM plan as the first entry)
 
